@@ -16,7 +16,8 @@
         "start": "nuxt start",
         "generate": "nuxt generate",
         "preview": "nuxt preview",
-        "package": "vite build && vue-tsc"
+        "package": "nuxt prepare && vite build && vue-tsc",
+        "prepare": "pnpm run package"
     },
     "devDependencies": {
         "@babel/core": "^7.28.4",
