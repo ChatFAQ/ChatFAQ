@@ -11,14 +11,22 @@ from .format_tools import Mode, format_tools
 
 
 class ClaudeChatModel(LLM):
-    def __init__(self, llm_name: str = "claude-3-7-sonnet-latest", **kwargs) -> None:
+    def __init__(self, llm_name: str = "claude-3-7-sonnet-latest", api_key: str = None, **kwargs) -> None:
+        """Prefer the configured key while preserving environment-only callers."""
         self.llm_name = llm_name
+        key = api_key or os.environ.get("ANTHROPIC_API_KEY")
         self.client = Anthropic(
-            api_key=os.environ.get("ANTHROPIC_API_KEY"),
+            api_key=key,
         )
         self.aclient = AsyncAnthropic(
-            api_key=os.environ.get("ANTHROPIC_API_KEY"),
+            api_key=key,
         )
+
+    def _temperature(self, temperature: float):
+        """Sonnet 5.5 rejects temperature even when no thinking is requested."""
+        if self.llm_name == "claude-sonnet-5-5":
+            return NOT_GIVEN
+        return temperature if temperature else NOT_GIVEN
 
     def _format_tools(
         self, tools: List[Union[Callable, Dict]], tool_choice: str, messages: List[Dict[str, str]]
@@ -43,6 +51,10 @@ class ClaudeChatModel(LLM):
                     if tool_choice == "required"
                     else {"type": tool_choice}
                 )  # map "required" to "any"
+
+            # Sonnet 5.5 rejects both named and "any" forced tool choices.
+            if self.llm_name == "claude-sonnet-5-5" and tool_choice["type"] in ("tool", "any"):
+                tool_choice = {"type": "auto"}
 
         return tools_formatted, tool_choice
 
@@ -156,7 +168,7 @@ class ClaudeChatModel(LLM):
             model=self.llm_name,
             system=system_prompt,
             messages=messages,
-            temperature=temperature if temperature else NOT_GIVEN,
+            temperature=self._temperature(temperature),
             max_tokens=max_tokens if max_tokens else NOT_GIVEN,
             stream=True,
             thinking=thinking if thinking else NOT_GIVEN,
@@ -196,7 +208,7 @@ class ClaudeChatModel(LLM):
             model=self.llm_name,
             system=system_prompt,
             messages=messages,
-            temperature=temperature if temperature else NOT_GIVEN,
+            temperature=self._temperature(temperature),
             max_tokens=max_tokens if max_tokens else NOT_GIVEN,
             stream=True,
             thinking=thinking if thinking else NOT_GIVEN,
@@ -243,7 +255,7 @@ class ClaudeChatModel(LLM):
             model=self.llm_name,
             system=system_prompt,
             messages=messages,
-            temperature=temperature if temperature else NOT_GIVEN,
+            temperature=self._temperature(temperature),
             max_tokens=max_tokens if max_tokens else NOT_GIVEN,
             **tool_kwargs,
             thinking=thinking if thinking else NOT_GIVEN,
@@ -284,7 +296,7 @@ class ClaudeChatModel(LLM):
             model=self.llm_name,
             system=system_prompt,
             messages=messages,
-            temperature=temperature if temperature else NOT_GIVEN,
+            temperature=self._temperature(temperature),
             max_tokens=max_tokens if max_tokens else NOT_GIVEN,
             **tool_kwargs,
             thinking=thinking if thinking else NOT_GIVEN,
