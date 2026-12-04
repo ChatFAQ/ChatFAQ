@@ -52,6 +52,10 @@ class ClaudeChatModel(LLM):
                     else {"type": tool_choice}
                 )  # map "required" to "any"
 
+            # Sonnet 5.5 rejects both named and "any" forced tool choices.
+            if self.llm_name == "claude-sonnet-5-5" and tool_choice["type"] in ("tool", "any"):
+                tool_choice = {"type": "auto"}
+
         return tools_formatted, tool_choice
 
     def _format_messages(self, messages: List[Union[Dict, Message]]) -> List[Dict]:

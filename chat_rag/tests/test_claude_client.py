@@ -123,6 +123,66 @@ class ClaudeConfigurationTests(unittest.TestCase):
                     expected,
                 )
 
+    def test_sonnet_5_5_does_not_force_tool_choice(self):
+        """Only Sonnet 5.5 needs automatic tool selection; older models retain forcing."""
+        tool = {
+            "type": "function",
+            "function": {
+                "name": "Extract",
+                "description": "Extract values",
+                "parameters": {"type": "object", "properties": {}},
+            },
+        }
+        messages = [{"role": "user", "content": "Bonjour"}]
+        usage = SimpleNamespace(
+            input_tokens=1,
+            output_tokens=1,
+            cache_creation_input_tokens=None,
+            cache_read_input_tokens=None,
+        )
+        response = SimpleNamespace(content=[], stop_reason="end_turn", usage=usage)
+        for model_name in ("claude-sonnet-5-5", "claude-sonnet-4-6"):
+            for requested, legacy in (
+                ("Extract", {"type": "tool", "name": "Extract"}),
+                ("required", {"type": "any"}),
+                ("auto", {"type": "auto"}),
+            ):
+                with self.subTest(model=model_name, requested=requested):
+                    with (
+                        patch("chat_rag.llms.claude_client.Anthropic") as sync_client,
+                        patch(
+                            "chat_rag.llms.claude_client.AsyncAnthropic"
+                        ) as async_client,
+                    ):
+                        sync_client.return_value.messages.create.return_value = response
+                        async_client.return_value.messages.create = AsyncMock(
+                            return_value=response
+                        )
+                        model = load_llm("claude", model_name, api_key="test-key")
+                        model.generate(messages, tools=[tool], tool_choice=requested)
+                        asyncio.run(
+                            model.agenerate(
+                                messages, tools=[tool], tool_choice=requested
+                            )
+                        )
+                    expected = (
+                        {"type": "auto"}
+                        if model_name == "claude-sonnet-5-5"
+                        else legacy
+                    )
+                    self.assertEqual(
+                        sync_client.return_value.messages.create.call_args.kwargs[
+                            "tool_choice"
+                        ],
+                        expected,
+                    )
+                    self.assertEqual(
+                        async_client.return_value.messages.create.call_args.kwargs[
+                            "tool_choice"
+                        ],
+                        expected,
+                    )
+
 
 if __name__ == "__main__":
     unittest.main()
