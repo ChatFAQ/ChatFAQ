@@ -3356,14 +3356,14 @@ tzdata = "*"
 
 [[package]]
 name = "python-dotenv"
-version = "0.21.1"
+version = "1.2.4"
 description = "Read key-value pairs from a .env file and set them as environment variables"
 optional = false
-python-versions = ">=3.7"
+python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "python-dotenv-0.21.1.tar.gz", hash = "sha256:1c93de8f636cde3ce377292818d0e440b6e45a82f215c3744979151fa8151c49"},
-    {file = "python_dotenv-0.21.1-py3-none-any.whl", hash = "sha256:41e12e0318bebc859fcc4d97d4db8d20ad21721a6aa5047dd59f090391cb549a"},
+    {file = "python_dotenv-1.2.4-py3-none-any.whl", hash = "sha256:42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc"},
+    {file = "python_dotenv-1.2.4.tar.gz", hash = "sha256:f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0"},
 ]
 
 [package.extras]
@@ -4665,4 +4665,4 @@ full = ["accelerate", "bm25s", "einops", "hdbscan", "pillow", "protobuf", "sente
 [metadata]
 lock-version = "2.1"
 python-versions = "~3.14"
-content-hash = "1df10d9d46b1063236e42ea99663e0d9e03c8e65796d491c6975ae03d5791fb3"
+content-hash = "da40e5f895597020be1ef26eb681981d9f1005761dfb852cab8c1f5e3cd5dc62"

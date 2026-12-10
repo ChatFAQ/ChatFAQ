@@ -1,5 +1,8 @@
 # Concepts
 
+For opt-in SDK spans correlated with widget feedback, see
+[Optional Laminar tracing](../observability.md).
+
 ## Concepts
 
 - <u>FSMDefinition</u>: Is the full description of a Finite State Machine.
