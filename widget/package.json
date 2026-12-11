@@ -1,6 +1,6 @@
 {
     "name": "chatfaq-widget",
-    "version": "0.2.18",
+    "version": "0.2.19",
     "private": false,
     "type": "module",
     "packageManager": "pnpm@10.29.2",
