@@ -3,6 +3,26 @@
 !back/**
 !chat_rag/
 !chat_rag/**
+!front/
+!front/**
+!widget/
+!widget/**
+
+front/node_modules/
+front/.svelte-kit/
+front/build/
+front/static/widget/
+front/.env*
+front/**/.env*
+front/.cache/
+widget/node_modules/
+widget/dist/
+widget/.nuxt/
+widget/.output/
+widget/.env*
+widget/**/.env*
+widget/.npmrc
+widget/.cache/
 
 back/**/__pycache__/
 back/**/.pytest_cache/
