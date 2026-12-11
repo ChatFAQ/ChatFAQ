@@ -28,19 +28,23 @@ Install project dependencies:
 
     pnpm install --frozen-lockfile
 
+The widget's Svelte source and standalone demo both live in `widget/`.
+Run `pnpm install --frozen-lockfile --ignore-scripts` before
+`pnpm run package` to build its ESM, UMD, and CSS artifacts independently
+of the Admin.
+Import `ChatfaqWidgetCustomElement` from `chatfaq-widget` and its stylesheet
+from `chatfaq-widget/style.css`. The Vue implementation is not shipped.
+
 ## Run
 
-First of all, create a `.env` file with the needed variables set. You can see an example of those on [.env_example](.env_example) file. Next you can see the explanation of each variable:
-
-`NUXT_PUBLIC_CHATFAQ_API`: The address for the HTTP of the back-end server.
-
-`NUXT_PUBLIC_CHATFAQ_WS`:  The address for the WS of the back-end server.
-
-Run the example:
+Run the SvelteKit demo from the `widget/` directory:
 
     pnpm run dev
 
-This will run a node server which will serve an empty webpage with just the Widget integrated on it, if you navigate to http://localhost:3000
+Open `http://localhost:3000/demo?widget_id=<configuration-id>`. The demo
+uses the page origin for the HTTP API and WebSocket by default; set
+`PUBLIC_CHATFAQ_WS` to override the WebSocket origin. For an external host,
+pass `chatfaqApi` and `chatfaqWs` as widget attributes or constructor options.
 
 ## Usage
 
@@ -124,6 +128,7 @@ The widget will intercept any message with the type `<MESSAGE_TYPE>` and will re
 
 <script>
     import { ChatfaqWidget } from "chatfaq-widget";
+    import "chatfaq-widget/style.css";
 
     const config = {
         element: "#chatfaq-widget",
@@ -161,6 +166,7 @@ The widget will intercept any message with the type `<MESSAGE_TYPE>` and will re
     }
 
     const chatfaqWidget = new ChatfaqWidget(config);
+    chatfaqWidget.mount();
 
 </script>
 ```
@@ -175,6 +181,7 @@ If you declare data attributes and a config object and its keys collide, then th
 
 <script>
     import { ChatfaqWidgetCustomElement } from "chatfaq-widget";
+    import "chatfaq-widget/style.css";
     customElements.define("chatfaq-widget", ChatfaqWidgetCustomElement)
 </script>
 

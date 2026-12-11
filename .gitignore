@@ -21,6 +21,7 @@ downloads/
 eggs/
 .eggs/
 lib/
+!/admin/src/lib/
 !back/back/apps/fsm/lib/
 !back/back/apps/broker/lib/
 lib64/
@@ -141,7 +142,8 @@ cython_debug/
 # ---
 
 # Logs
-/front/logs
+/admin/logs
+/admin/static/widget/
 *.log
 npm-debug.log*
 yarn-debug.log*

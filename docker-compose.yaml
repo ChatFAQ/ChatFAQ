@@ -104,6 +104,8 @@ services:
     container_name: chatfaq_widget
     depends_on:
       - back
+    environment:
+      API_URL: http://back:8000
     ports:
       - 3003:3000
     networks:
@@ -111,12 +113,14 @@ services:
 
   admin:
     build:
-      context: admin
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: admin/Dockerfile
     image: chatfaq_admin
     container_name: chatfaq_admin
     depends_on:
       - back
+    environment:
+      API_URL: http://back:8000
     ports:
       - 3000:3000
     networks:
