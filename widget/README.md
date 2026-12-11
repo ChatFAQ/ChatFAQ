@@ -28,17 +28,18 @@ Install project dependencies:
 
     pnpm install --frozen-lockfile
 
-The widget builds from the sibling `front/` Svelte source. `pnpm run package`
-installs its dependencies with `--frozen-lockfile --ignore-scripts` if necessary;
-skipping install scripts avoids building this widget recursively.
+The widget's Svelte source and standalone demo both live in `widget/`.
+Run `pnpm install --frozen-lockfile --ignore-scripts` before
+`pnpm run package` to build its ESM, UMD, and CSS artifacts independently
+of the Admin.
 Import `ChatfaqWidgetCustomElement` from `chatfaq-widget` and its stylesheet
 from `chatfaq-widget/style.css`. The Vue implementation is not shipped.
 
 ## Run
 
-Run the SvelteKit demo from the repository root:
+Run the SvelteKit demo from the `widget/` directory:
 
-    pnpm --dir front run dev
+    pnpm run dev
 
 Open `http://localhost:3000/demo?widget_id=<configuration-id>`. The demo
 uses the page origin for the HTTP API and WebSocket by default; set

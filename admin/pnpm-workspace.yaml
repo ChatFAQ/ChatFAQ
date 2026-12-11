@@ -1,5 +1,4 @@
 allowBuilds:
-  '@parcel/watcher': true
+  "@parcel/watcher": false
+  "@sentry/cli": false
   esbuild: true
-  plyr: false
-  vue-demi: true

@@ -2,6 +2,8 @@
     "name": "chatfaq-widget",
     "version": "0.2.18",
     "private": false,
+    "type": "module",
+    "packageManager": "pnpm@10.29.2",
     "main": "./dist/chatfaq-widget.umd.js",
     "module": "./dist/chatfaq-widget.mjs",
     "files": ["dist/chatfaq-widget.*", "style.css"],
@@ -13,10 +15,27 @@
         "./style.css": "./style.css"
     },
     "scripts": {
-        "build": "node scripts/package-svelte.mjs",
-        "dev": "pnpm --dir ../front dev",
-        "preview": "pnpm --dir ../front preview",
-        "package": "node scripts/package-svelte.mjs",
+        "build": "pnpm run package && vite build",
+        "dev": "vite dev --port 3000 --host",
+        "preview": "vite preview --port 3000 --host",
+        "test": "node --test tests/*.test.mjs",
+        "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+        "package": "svelte-kit sync && vite build --config vite.widget-package.config.ts",
         "prepare": "pnpm run package"
+    },
+    "dependencies": {
+        "highlight.js": "^11.11.1",
+        "markdown-it": "^14.1.0"
+    },
+    "devDependencies": {
+        "@sveltejs/adapter-node": "5.5.x",
+        "@sveltejs/kit": "2.70.x",
+        "@sveltejs/vite-plugin-svelte": "7.3.x",
+        "@types/markdown-it": "^14.1.2",
+        "@types/node": "^26.6.11",
+        "svelte": "5.57.x",
+        "svelte-check": "4.7.x",
+        "typescript": "5.9.x",
+        "vite": "8.3.x"
     }
 }
