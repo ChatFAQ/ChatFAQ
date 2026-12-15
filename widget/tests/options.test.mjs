@@ -20,6 +20,24 @@ test("the public embed contract retains the original Vue options", () => {
     }
 });
 
+test("Cawl-specific options accept embed flags and backend settings without affecting defaults", () => {
+    for (const name of ["noMaximize", "noMenu", "noFeedbackToast", "noCopyToClipboard",
+        "showIframeFullScreen", "showIframeFullScreenDelaySeconds", "enableConversationFeedback"]) {
+        assert.ok(optionNames.includes(name), `missing ${name}`);
+    }
+    const options = resolveWidgetOptions(
+        { enable_conversation_feedback: true, show_iframe_full_screen_delay_seconds: 4 },
+        { noMenu: "true", noMaximize: "", noCopyToClipboard: "true", noFeedbackToast: "false" },
+    );
+    assert.equal(options.noMenu, true);
+    assert.equal(options.noMaximize, true);
+    assert.equal(options.noCopyToClipboard, true);
+    assert.equal(options.noFeedbackToast, false);
+    assert.equal(options.enableConversationFeedback, true);
+    assert.equal(options.showIframeFullScreenDelaySeconds, 4);
+    assert.equal(resolveWidgetOptions({}, {}).enableConversationFeedback, undefined);
+});
+
 test("embed options preserve Vue's truthy scalar and server-priority JSON merge", () => {
     assert.deepEqual(resolveWidgetOptions(
         { hide_sources: true, speech_recognition: false, title: "Server" },

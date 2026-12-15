@@ -15,10 +15,11 @@ test("hidden tools and broker control layers do not mask text in a mixed stack",
     const stack = [
         { type: "tool_use", payload: { name: "lookup" } },
         { type: "gtm_tag" },
+        { type: "showIframeFullScreen" },
         { type: "text", payload: { content: "Answer" } },
     ];
-    assert.deepEqual(visibleLayers(stack, [], false), [stack[2]]);
+    assert.deepEqual(visibleLayers(stack, [], false), [stack[3]]);
     assert.deepEqual(visibleLayers(stack.slice(0, 1), [], false), []);
-    assert.deepEqual(visibleLayers(stack, [], true), [stack[0], stack[2]]);
+    assert.deepEqual(visibleLayers(stack, [], true), [stack[0], stack[3]]);
     assert.deepEqual(visibleLayers(stack, ["text"], true), [stack[0]]);
 });

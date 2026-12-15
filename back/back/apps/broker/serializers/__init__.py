@@ -3,6 +3,7 @@ from rest_framework import serializers
 
 from back.apps.broker.models.message import Message, AdminReviewValue, AgentType
 from back.apps.fsm.models import FSMDefinition
+from back.apps.broker.models.message import Conversation
 
 
 class IdSerializer(serializers.Serializer):
@@ -11,6 +12,34 @@ class IdSerializer(serializers.Serializer):
 
 class IdsSerializer(serializers.Serializer):
     ids = serializers.ListSerializer(child=serializers.CharField(max_length=255))
+
+
+class ConversationFeedbackSerializer(serializers.ModelSerializer):
+    """Accept the public broker conversation ID used by widget embeds."""
+
+    conversation_id = serializers.CharField(write_only=True)
+    tags = serializers.ListField(
+        child=serializers.ChoiceField(choices=[
+            "wrong_business_logic", "safeguard_not_respected",
+            "insufficient_conversation_quality", "rag_error", "conversion_incorrect",
+            "technical_robustness", "multi_turn_inconsistency",
+        ]), allow_empty=False,
+    )
+    comment = serializers.CharField(required=False, allow_blank=True, max_length=1000)
+
+    class Meta:
+        model = apps.get_model("broker", "ConversationFeedback")
+        fields = ["id", "conversation_id", "tags", "comment", "created_date", "updated_date"]
+        read_only_fields = ["id", "created_date", "updated_date"]
+
+    def create(self, validated_data):
+        """Resolve the public broker ID instead of treating it as a database PK."""
+        platform_id = validated_data.pop("conversation_id")
+        try:
+            conversation = Conversation.objects.get(platform_conversation_id=platform_id)
+        except Conversation.DoesNotExist:
+            raise serializers.ValidationError({"conversation_id": "Conversation not found"})
+        return self.Meta.model.objects.create(conversation=conversation, **validated_data)
 
 
 class UserFeedbackSerializer(serializers.ModelSerializer):

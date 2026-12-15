@@ -11,6 +11,8 @@ export const optionNames = [
     "disableDayNightMode", "enableLogout", "enableResend", "speechSynthesis",
     "speechSynthesisPitch", "speechSynthesisRate", "speechSynthesisVoices",
     "speechSynthesisEnabledByDefault", "notRenderableStackTypes",
+    "noMaximize", "noMenu", "noFeedbackToast", "noCopyToClipboard",
+    "showIframeFullScreen", "showIframeFullScreenDelaySeconds", "enableConversationFeedback",
 ] as const;
 
 const booleans = new Set<string>([
@@ -20,6 +22,8 @@ const booleans = new Set<string>([
     "speechRecognitionAlwaysOn", "speechRecognitionBeep", "speechRecognitionInterimResults",
     "allowAttachments", "disableDayNightMode", "enableLogout", "enableResend",
     "speechSynthesis", "speechSynthesisEnabledByDefault",
+    "noMaximize", "noMenu", "noFeedbackToast", "noCopyToClipboard",
+    "showIframeFullScreen", "enableConversationFeedback",
 ]);
 const jsonObjects = new Set(["initialConversationMetadata", "customIFramedMsgs"]);
 const jsonArrays = new Set(["notRenderableStackTypes"]);

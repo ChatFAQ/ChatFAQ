@@ -104,6 +104,19 @@ export async function loadMessages(connection: ChatConnection, conversation: Con
     return body.msgs_chain ?? [];
 }
 
+/** Send Cawl's conversation-level tags separately from per-message feedback. */
+export async function saveConversationFeedback(
+    connection: ChatConnection, conversationId: string, tags: string[], comment: string,
+): Promise<void> {
+    const response = await fetch(`${connection.apiOrigin}/back/api/broker/conversation-feedback/`, {
+        method: "POST",
+        headers: headers(connection, { "Content-Type": "application/json" }),
+        body: JSON.stringify({ conversation_id: conversationId, tags, comment }),
+    });
+    notifyUnauthorized(response);
+    if (!response.ok) throw new Error(`Conversation feedback unavailable (${response.status})`);
+}
+
 /** History mutations use database IDs, never the public socket conversation IDs. */
 export async function renameConversation(connection: ChatConnection, id: Conversation["id"], name: string): Promise<void> {
     const response = await fetch(

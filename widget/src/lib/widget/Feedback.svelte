@@ -3,9 +3,9 @@
     import { loadFeedback, saveFeedback, type ChatConnection, type UserFeedback } from "./transport";
     import { widgetText, type WidgetLanguage } from "./i18n";
 
-    let { connection, source, target, language = "en", copyText = "" }: {
+    let { connection, source, target, language = "en", copyText = "", onFeedbackSent = () => {} }: {
         connection: ChatConnection; source: number; target: number; language?: WidgetLanguage;
-        copyText?: string;
+        copyText?: string; onFeedbackSent?: () => void;
     } = $props();
     let feedback = $state<UserFeedback | null>(null);
     let choice = $state<"positive" | "negative" | null>(null);
@@ -39,6 +39,7 @@
                 feedback?.id);
             choice = value;
             finalized = finish;
+            onFeedbackSent();
         } catch (reason) {
             error = String(reason);
         } finally {

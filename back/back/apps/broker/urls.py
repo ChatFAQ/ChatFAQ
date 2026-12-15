@@ -2,7 +2,7 @@ from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
 from . import views
-from .views import FileUploadView
+from .views import ConversationFeedbackView, FileUploadView
 
 # Create a router and register our viewsets with it.
 router = DefaultRouter()
@@ -27,4 +27,5 @@ urlpatterns = [
     path("senders/", views.SenderAPIView.as_view()),
     path("stats/", views.Stats.as_view()),
     path('file-upload/', FileUploadView.as_view(), name='file-upload'),
+    path("conversation-feedback/", ConversationFeedbackView.as_view(), name="conversation-feedback"),
 ]

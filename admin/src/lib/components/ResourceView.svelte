@@ -555,6 +555,7 @@
     function embedCode(): string {
         const origin = typeof window === "undefined" ? "" : window.location.origin;
         return [
+            `<link rel="stylesheet" href="${origin}/widget/chatfaq-widget.css">`,
             `<script src="${origin}/widget/chatfaq-widget.umd.js"></` + "script>",
             '<script>',
             '  if (!customElements.get("chatfaq-widget"))',

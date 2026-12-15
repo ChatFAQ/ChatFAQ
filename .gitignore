@@ -22,6 +22,7 @@ eggs/
 .eggs/
 lib/
 !/admin/src/lib/
+!/widget/src/lib/
 !back/back/apps/fsm/lib/
 !back/back/apps/broker/lib/
 lib64/

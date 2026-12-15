@@ -10,7 +10,7 @@ const output = ts.transpileModule(source, {
 }).outputText;
 const {
     ChatTransport, deleteConversations, downloadConversations, loadFeedback,
-    renameConversation, saveFeedback, saveFeedbackData,
+    renameConversation, saveConversationFeedback, saveFeedback, saveFeedbackData,
 } = await import(
     `data:text/javascript;base64,${Buffer.from(output).toString("base64")}`
 );
@@ -81,6 +81,25 @@ test("sends a Vue-compatible message to the real broker URL", (t) => {
     assert.ok(socket.sent[0].stack_id);
     assert.deepEqual(statuses, [false, true]);
     transport.dispose();
+});
+
+test("conversation feedback uses Cawl's public conversation ID and the existing auth contract", async (t) => {
+    const previous = globalThis.fetch;
+    const calls = [];
+    globalThis.fetch = async (url, init) => {
+        calls.push({ url, init });
+        return { ok: true, status: 201 };
+    };
+    t.after(() => (globalThis.fetch = previous));
+    await saveConversationFeedback({ ...connection, token: "test-token" }, "public-42",
+        ["rag_error"], "Test comment");
+    assert.equal(calls[0].url, "http://localhost:3000/back/api/broker/conversation-feedback/");
+    assert.deepEqual(JSON.parse(calls[0].init.body), {
+        conversation_id: "public-42", tags: ["rag_error"], comment: "Test comment",
+    });
+    assert.equal(calls[0].init.headers.get("Authorization"), "Token test-token");
+    globalThis.fetch = async () => ({ ok: false, status: 503 });
+    await assert.rejects(saveConversationFeedback(connection, "public-42", ["rag_error"], ""), /503/);
 });
 
 test("switch and dispose close sockets without leaving reconnect timers", async (t) => {

@@ -619,6 +619,115 @@ jupyter = ["ipython (>=7.8.0)", "tokenize-rt (>=3.2.0)"]
 uvloop = ["uvloop (>=0.15.2)"]
 
 [[package]]
+name = "blake3"
+version = "1.0.12"
+description = "Python bindings for the Rust blake3 crate"
+optional = false
+python-versions = ">=3.11"
+groups = ["main"]
+files = [
+    {file = "blake3-1.0.12-cp311-cp311-macosx_10_12_x86_64.whl", hash = "sha256:41b69481727c78c13e2bc4ab0159ac40853ec2d47a429293d530ce63bf207748"},
+    {file = "blake3-1.0.12-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:ee31b408d83c7eb916829f73058492c655cc60e434e5b8e6596e5f811cdf377f"},
+    {file = "blake3-1.0.12-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:dffcb4a77f87657233d205d487d725a79b5a7b61623b9ed7217322e972bba3c9"},
+    {file = "blake3-1.0.12-cp311-cp311-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:7bc9077fd80c600dae21cb34638ace88b020da07725d42d45754a17a23153066"},
+    {file = "blake3-1.0.12-cp311-cp311-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:6382c0db831a312f18ea3c27f223381a636bbe0b14304f8647b71a81ad2d1c8e"},
+    {file = "blake3-1.0.12-cp311-cp311-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:c171e128734e1219be617d4e0391da0039cd8b28bae03af0b8bfc7d33992fff4"},
+    {file = "blake3-1.0.12-cp311-cp311-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:dd4431f13bcd2829dfe00b4f9ddc694c591448e2dfa7d77660cf06fd3e1c8245"},
+    {file = "blake3-1.0.12-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:305d8d8fb746a8536612a9cdd436208f321374001461a2c51750cd3fa52a7c6e"},
+    {file = "blake3-1.0.12-cp311-cp311-manylinux_2_31_riscv64.whl", hash = "sha256:736472e97e17c94228e1095386e835ca8ce768a7762ac450d174ab227d8569b2"},
+    {file = "blake3-1.0.12-cp311-cp311-musllinux_1_1_aarch64.whl", hash = "sha256:17417501ca545bb5351edca3bd569d6ccb6f456b316b0b48c8c794da796e426d"},
+    {file = "blake3-1.0.12-cp311-cp311-musllinux_1_1_x86_64.whl", hash = "sha256:d82948c545a0214ccebd7307608dfe6b7db1f2fdf8561ef93ec6c4e4397bd8ed"},
+    {file = "blake3-1.0.12-cp311-cp311-win32.whl", hash = "sha256:acc815d867aac2ee76900a4db3901dc379ddaabf2191934f96d406d3ae253cce"},
+    {file = "blake3-1.0.12-cp311-cp311-win_amd64.whl", hash = "sha256:861729526fa4c8d49d91048cf39e2f241860d5f8202dbe428d7faf9216976dbd"},
+    {file = "blake3-1.0.12-cp311-cp311-win_arm64.whl", hash = "sha256:62c8f8774e4e22848cda76e506f682b7e40f1fa4a021a6cc8e1692a0a928bd33"},
+    {file = "blake3-1.0.12-cp312-cp312-macosx_10_12_x86_64.whl", hash = "sha256:da848b9a570cd1cdd6d8fb42db281c879360b09c9a4896bfe42a32ceb2816cd7"},
+    {file = "blake3-1.0.12-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:6e260c7c2757b443df42696c7bf1ad70fa3ae0ea9b50bfbac068d6bb608942ff"},
+    {file = "blake3-1.0.12-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:2e616b75bc8d4baf7116fc5bc4217d1511b74cf37d1e60ada8ec06c855bd1ad3"},
+    {file = "blake3-1.0.12-cp312-cp312-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:95d253d715dbe9cfb6d88817fba9fb50cc116eb45ee1b0092b5c9ec1399a0501"},
+    {file = "blake3-1.0.12-cp312-cp312-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:2f5dfcc220fdd02177509ad3c4899b79cb008413c5039edd0403118116356e61"},
+    {file = "blake3-1.0.12-cp312-cp312-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:193621400ccb5758c02fae88d3c810611365e155e076b7bff6d6b2aa8692adfc"},
+    {file = "blake3-1.0.12-cp312-cp312-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:83ab18c9d7b4484739c52aa9611deea3df864905024c833288fdcbfc7a9c6391"},
+    {file = "blake3-1.0.12-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:eb6d54ee4e770d6e486cc5a1a3d9894c0789b19ea961c04956d6d3891e7bda7b"},
+    {file = "blake3-1.0.12-cp312-cp312-manylinux_2_31_riscv64.whl", hash = "sha256:942ebdf3310ce79d4a083079998bb3408359a814680ffd2ac81148b05b1d15cf"},
+    {file = "blake3-1.0.12-cp312-cp312-musllinux_1_1_aarch64.whl", hash = "sha256:828677a197566a2c952fe52de5415a9b020d7ea00af7cf4896cf3dda126b1c9f"},
+    {file = "blake3-1.0.12-cp312-cp312-musllinux_1_1_x86_64.whl", hash = "sha256:f29ff737f9e94ea1fe99cb14a9e7fb1a62f282ad83099d2e00d425a8e9d0b7bb"},
+    {file = "blake3-1.0.12-cp312-cp312-win32.whl", hash = "sha256:53c8a96a67723b9d30078f61ce2c47aeff68a05f8885278e480333f123ebe5a5"},
+    {file = "blake3-1.0.12-cp312-cp312-win_amd64.whl", hash = "sha256:2601e1ea8994c3403dc0d249c08c02c1bdd28b1ba4f36ca61ce19aa64d203b7b"},
+    {file = "blake3-1.0.12-cp312-cp312-win_arm64.whl", hash = "sha256:f5a47e337a123c45c423cd0892b5d47222876c47370a338a4480b1f411fb3d60"},
+    {file = "blake3-1.0.12-cp313-cp313-macosx_10_12_x86_64.whl", hash = "sha256:ec6f7031cec194c49b511bf55d243b0aba95e73a454c887495db62133dfd23fe"},
+    {file = "blake3-1.0.12-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:b3377312f09c602a915db69414121ebf10c1f8f288a58422e2b6634ff65ab60b"},
+    {file = "blake3-1.0.12-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:87bc8ff792db86c711bf3900e70527b97ad5b6a6256370b9977870374e58fd8b"},
+    {file = "blake3-1.0.12-cp313-cp313-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:f93ae347d778bf12bc7523886401692d83a9dcda19bcdb1d5c55c4a4d1d455e6"},
+    {file = "blake3-1.0.12-cp313-cp313-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:934a4f123a7fe41ffc5e24b48baec29e2d809600b2b01dbbc82d1523aff6d46d"},
+    {file = "blake3-1.0.12-cp313-cp313-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:a66d6740cc74385671eb69fab05f6de05242b4141f22b33b49d157572c39727c"},
+    {file = "blake3-1.0.12-cp313-cp313-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:e195e77263ca1b30709f0690f7a310cb026bd725f483d4d7b42de8ddad38fcb8"},
+    {file = "blake3-1.0.12-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:fe161b5553711a2fe0f2ada7ba0aa4891a79bf48378ba816e226510b2f69cdfc"},
+    {file = "blake3-1.0.12-cp313-cp313-manylinux_2_31_riscv64.whl", hash = "sha256:13af12742d97b6530719b50c67fbc1b41bd17fb9723007a8190951cb1adfc673"},
+    {file = "blake3-1.0.12-cp313-cp313-musllinux_1_1_aarch64.whl", hash = "sha256:a95120e2a048a79d93a830ad84c4a528257eca61a260e5128dec387f49d86547"},
+    {file = "blake3-1.0.12-cp313-cp313-musllinux_1_1_x86_64.whl", hash = "sha256:5505913aa6d26ecfce85842b3385d71509387b59c70201c51b40955ab32cdf95"},
+    {file = "blake3-1.0.12-cp313-cp313-win32.whl", hash = "sha256:a48b2488e184ff2d684b4c250145937a92f3a22765ec7ca4f9e62f77b6839f83"},
+    {file = "blake3-1.0.12-cp313-cp313-win_amd64.whl", hash = "sha256:a0b27e7fb91ea139b297a62601197ae728cbf7a9e3cdae14ed683532ba36dc8f"},
+    {file = "blake3-1.0.12-cp313-cp313-win_arm64.whl", hash = "sha256:be1aec61edfe993a45d3e899b387f47c4e60c24524c8f6af97bf50f56d4ea75b"},
+    {file = "blake3-1.0.12-cp314-cp314-macosx_10_12_x86_64.whl", hash = "sha256:dd242a57158b0a3921b3c8d1fc3840e9a60fc882f52dba47b2ed7595d99395b0"},
+    {file = "blake3-1.0.12-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:9b9c6a7c08265eeb67f01a398c20d65363595cc5acbcd01624001e7f8e666077"},
+    {file = "blake3-1.0.12-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:3d2811b01efdd8ca2710abd77a6d70fe4f0d50ae5cefd44d0a7c662fa2596c8d"},
+    {file = "blake3-1.0.12-cp314-cp314-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:036abc02074f5e041d02c72222f9d0692f8923dee4836c379687afa1bd436fde"},
+    {file = "blake3-1.0.12-cp314-cp314-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:e7530901b826c26843d18b1648e941c1fa381243b3026afe80603daff3e18e1d"},
+    {file = "blake3-1.0.12-cp314-cp314-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:2c0c4d9acafab6391110b4c2ef3f25e74fb1e7ff4c9a931ac6f1810a16f1d3c9"},
+    {file = "blake3-1.0.12-cp314-cp314-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:20c90e450279cfca3cfe4ccff1c804955bbf4ac8fdddb9fe5b576680c9c17089"},
+    {file = "blake3-1.0.12-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:9ff4789571e9254b5cc682e88075a21bb3455d264aceb24fad57ac2262fd68bc"},
+    {file = "blake3-1.0.12-cp314-cp314-manylinux_2_31_riscv64.whl", hash = "sha256:3b5b9bf60d3a2cd22cee76dd603d17481e1dbbabcc40edd96e5f2591880d99d8"},
+    {file = "blake3-1.0.12-cp314-cp314-musllinux_1_1_aarch64.whl", hash = "sha256:5e2b9ffcd88abc5920dd85e610565f016e1cd3d5f214c34ac576c3cdbf55fa59"},
+    {file = "blake3-1.0.12-cp314-cp314-musllinux_1_1_x86_64.whl", hash = "sha256:7693c597e8cc2dc92b1c95873616bf77e24ed06b3fb5f981363634513bdaa420"},
+    {file = "blake3-1.0.12-cp314-cp314-win32.whl", hash = "sha256:54f574114ba106997c48f095ed026c1d50cb8aae329e4ccb1531ca581d0b3cf0"},
+    {file = "blake3-1.0.12-cp314-cp314-win_amd64.whl", hash = "sha256:5ffa7f81af17a79e6dfdd0fc6e55390ad17a0b1bd09d053f09c306a9ceb6ad53"},
+    {file = "blake3-1.0.12-cp314-cp314-win_arm64.whl", hash = "sha256:1999f6fe379f5d02fac388845434e188ff186d50584fbb6a98379b36d3f38c0a"},
+    {file = "blake3-1.0.12-cp314-cp314t-macosx_10_12_x86_64.whl", hash = "sha256:7d7d6e6cce04182f355cd32d2a9c4f12da459285ad79f72db395697e634d1811"},
+    {file = "blake3-1.0.12-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:7119eff1f9a605c691d40f71fe328b03768a6a98aa0208006aa457ac3d698b8c"},
+    {file = "blake3-1.0.12-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:ac35c396f971eb4ae5663592e691a303351c737403b3c9ca51b31f0c0d684866"},
+    {file = "blake3-1.0.12-cp314-cp314t-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:e193fbcd28da3bd7d4dd080bc10952881ba41ff0ef229ad68de0d35b4436e683"},
+    {file = "blake3-1.0.12-cp314-cp314t-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:08fc2b3947ec3974fbd842f7a96a2c5c86addb07fce9f5bd63f8072c1161b691"},
+    {file = "blake3-1.0.12-cp314-cp314t-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:902f800bbea4a7b3b9d58a6f380d629f23f92fa608ac3aec65d876a6d586eda4"},
+    {file = "blake3-1.0.12-cp314-cp314t-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:586f40b43060853f9a4cab0d97cda79e245cce68dcc8e704182dcad148b38ab6"},
+    {file = "blake3-1.0.12-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:bcb4acbad2ddfe3f3695f3dbd24f703fba54440203e8397b27cc3807894b3bc0"},
+    {file = "blake3-1.0.12-cp314-cp314t-manylinux_2_31_riscv64.whl", hash = "sha256:4111a584989ba4acfee713490af46ad1d8613d52b11f4c63148dd0c3450b5ecd"},
+    {file = "blake3-1.0.12-cp314-cp314t-musllinux_1_1_aarch64.whl", hash = "sha256:1f918363d65f819e8db6df53212f778e0085973de96745ce6b7715ab99d3e94f"},
+    {file = "blake3-1.0.12-cp314-cp314t-musllinux_1_1_x86_64.whl", hash = "sha256:573756c2dadd507123d6f03bd76dafd9acf8f1db882c050f20eae6f2fdbaa7f5"},
+    {file = "blake3-1.0.12-cp314-cp314t-win32.whl", hash = "sha256:6276c2730ced572751ceaf70faa604cb8c391e13b427620be5c86f3bf4983d75"},
+    {file = "blake3-1.0.12-cp314-cp314t-win_amd64.whl", hash = "sha256:94329332c9805758ea48ce59c581195ee1b27982978f3373e0f44b818093d21c"},
+    {file = "blake3-1.0.12-cp314-cp314t-win_arm64.whl", hash = "sha256:ffc62a1fb44fb2919b8c71fe8f4563505898f6e71705228b05f52c0ff52892cb"},
+    {file = "blake3-1.0.12-cp315-cp315-macosx_10_12_x86_64.whl", hash = "sha256:9fb074319ef9893c5a94cb8c59f008011377fbb5b7bbcd94d1b7c12b0e85048e"},
+    {file = "blake3-1.0.12-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:67d1b416b7b65454faf6edf4cd15c3ffe6ade644f8f8da098b76e0fe5d8c8fa5"},
+    {file = "blake3-1.0.12-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:ccdda57ad210ae95cfc2baf3e5ea1f5f497060476caace073dde47b8820ac87b"},
+    {file = "blake3-1.0.12-cp315-cp315-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:21c7535a6d36b153c5a09ada35963e53367b9821e585aa8b93b35b2586b7cf57"},
+    {file = "blake3-1.0.12-cp315-cp315-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:80fdd62d79736143072a011ffd608378a9a3d877cded6d7dd1e82520cfc945f6"},
+    {file = "blake3-1.0.12-cp315-cp315-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:d211d1d22843f669ab92f1b18c5409637ce054883be10ceb19f766b5ddb8fbdd"},
+    {file = "blake3-1.0.12-cp315-cp315-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:5ea9a50ade346e5c6b4b1a48ef384ff3f3738a2e24452e75758b014880afd3c8"},
+    {file = "blake3-1.0.12-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:4c50f2526b4868400afec12cf72d35d3950121d439262c3d9dabddb14eaf1916"},
+    {file = "blake3-1.0.12-cp315-cp315-manylinux_2_31_riscv64.whl", hash = "sha256:f81ebe16d4a0057a836fdd3ffc56ec7bf7101f6f07f94989c787b4d3da18d842"},
+    {file = "blake3-1.0.12-cp315-cp315-musllinux_1_1_aarch64.whl", hash = "sha256:e149a64a5ce2b937296a1eba5806c39e9f1b9fe29894c2a130cde0db9ce81975"},
+    {file = "blake3-1.0.12-cp315-cp315-musllinux_1_1_x86_64.whl", hash = "sha256:6dee22dd2f997fd18e3b3f105c64ac39ed6eaed272e4084240005ffde711dee3"},
+    {file = "blake3-1.0.12-cp315-cp315-win32.whl", hash = "sha256:41012e2fbc731f44d8c35adedfcde348d317ab029a2f5c42b5b7468606c1d75d"},
+    {file = "blake3-1.0.12-cp315-cp315-win_amd64.whl", hash = "sha256:83a3478322c0fd8f860fa42a822e55e9b86ed14c9d688e4e06bac31490a310d1"},
+    {file = "blake3-1.0.12-cp315-cp315-win_arm64.whl", hash = "sha256:98af2cad16c73daf5e27847e60760a9eada7dfb0214beae8e8acb1b9456ba96d"},
+    {file = "blake3-1.0.12-cp315-cp315t-macosx_10_12_x86_64.whl", hash = "sha256:a5d82cf0666478047154d36563f481b34e498792c332f04f4dbf6e67ede370f3"},
+    {file = "blake3-1.0.12-cp315-cp315t-macosx_11_0_arm64.whl", hash = "sha256:abde3a24c09347e2a58415b1bc611a8f52d677c8ae48de5f18c73f09edfe90c3"},
+    {file = "blake3-1.0.12-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:069c2a58d6dcaa53ecd036e6e0959dcb6aacfb46f430e45357d4f04ecaf10c26"},
+    {file = "blake3-1.0.12-cp315-cp315t-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:45f6a6d4ecb3fc5e242969883da5ff70228b916c5677744aa43aa5c2e920004c"},
+    {file = "blake3-1.0.12-cp315-cp315t-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:d1789ec9685db36a878e1f7d5b2887e6f950bb8398fcac0a07f487ed67020b7b"},
+    {file = "blake3-1.0.12-cp315-cp315t-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:9104018b12d5bd29ceb5c0904c7a36905f15b0ca8dd6a28a59da518368cff247"},
+    {file = "blake3-1.0.12-cp315-cp315t-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:2805b81193d774888109c1a9daa61729d16e80da9d27bf57b91e42748813cb76"},
+    {file = "blake3-1.0.12-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:73631bfbf3288f62d45a3ed5247fd9ac8f12547fafc4c2f13c89ef6bbdb297ff"},
+    {file = "blake3-1.0.12-cp315-cp315t-manylinux_2_31_riscv64.whl", hash = "sha256:e583f538f9a8d4d3cd30b5e1ebd4f317727c085a80fee7fa64ac92208f0285bf"},
+    {file = "blake3-1.0.12-cp315-cp315t-musllinux_1_1_aarch64.whl", hash = "sha256:f94241d325be219553c3e26b63de9b6feef9aeba63ac7c50643700a01d038f9e"},
+    {file = "blake3-1.0.12-cp315-cp315t-musllinux_1_1_x86_64.whl", hash = "sha256:f47e1356bbb15d48432feec1160b999ed94f1ea07ada437e58b7c100bc34bed4"},
+    {file = "blake3-1.0.12-cp315-cp315t-win32.whl", hash = "sha256:a0100b77d7d9bc4d6fed71cc58e091572f2c2ff3ff5255756db2d7657b570324"},
+    {file = "blake3-1.0.12-cp315-cp315t-win_amd64.whl", hash = "sha256:ca9a514b8428f54b4999cd4fbffd77e0db8b878be93932786e71d33a5ae949b7"},
+    {file = "blake3-1.0.12-cp315-cp315t-win_arm64.whl", hash = "sha256:aa6cded01ee0e6b73d6ca8c2cb37aea70ee943da69c4c724e835a44c06b8c30c"},
+    {file = "blake3-1.0.12.tar.gz", hash = "sha256:6eca83e10558cd387d895bcad7b3202c84c92f03fa6d19d0dc63e98a9e8d0915"},
+]
+
+[[package]]
 name = "boto3"
 version = "1.44.5"
 description = "The AWS SDK for Python (Boto3)"
@@ -1363,7 +1472,7 @@ files = [
 
 [[package]]
 name = "chat-rag"
-version = "0.2.14"
+version = "0.2.15"
 description = ""
 optional = false
 python-versions = "~3.14"
@@ -1383,13 +1492,13 @@ numpy = "^2.3.3"
 openai = "^1.108.0"
 pandas = "^2.3.2"
 pyarrow = "^22.0.0"
-python-dotenv = "^0.21.0"
+python-dotenv = "^1.0"
 together = "^1.5.13"
 tqdm = "^4.67.1"
 urllib3 = "^2.5.0"
 
 [package.extras]
-full = ["accelerate (>=0.31.0,<0.32.0)", "bm25s (>=0.1.7,<0.2.0)", "einops (>=0.6.1,<0.7.0)", "hdbscan (>=0.8.36,<0.9.0)", "pillow (>=11.1.0,<12.0.0)", "protobuf (>=4.25.8)", "sentence-transformers (>=2.3.0,<3.0.0)", "torch (==2.10.0)", "transformers (>=4.56.1,<5.0.0)", "umap-learn (>=0.5.6,<0.6.0)", "unstructured-inference (==0.7.21)", "unstructured[pdf] (==0.12.0) ; python_version >= \"3.10\" and python_version < \"3.12\""]
+full = ["accelerate (>=0.31.0,<0.32.0)", "bm25s (>=0.1.7,<0.2.0)", "einops (>=0.6.1,<0.7.0)", "hdbscan (>=0.8.36,<0.9.0)", "pillow (>=11.1.0,<12.0.0)", "protobuf (>=4.25.8)", "sentence-transformers (>=2.3.0,<3.0.0)", "torch (==2.10.0)", "transformers (>=4.56.1,<5.0.0)", "umap-learn (>=0.5.6,<0.6.0)"]
 
 [package.source]
 type = "directory"
@@ -3528,6 +3637,181 @@ doc = ["myst-parser", "sphinx", "sphinx_book_theme"]
 test = ["coverage", "pytest", "pytest-cov", "pytest-timeout"]
 
 [[package]]
+name = "lmnr"
+version = "0.9.6"
+description = "Python SDK for Laminar, the open-source observability platform for AI agents, with flow-1, its own model for agent trace analysis"
+optional = false
+python-versions = "<4,>=3.11"
+groups = ["main"]
+files = [
+    {file = "lmnr-0.9.6-py3-none-any.whl", hash = "sha256:67c0f1faed245046d86e8dba1abf93722a0b96d537456d569793cb7e85e68afc"},
+    {file = "lmnr-0.9.6.tar.gz", hash = "sha256:461f7e1eac00d9f1c831a9f944251ba63f6ac460faad1832926552ad6acf9c4a"},
+]
+
+[package.dependencies]
+blake3 = ">=1.0.0,<2.0.0"
+grpcio = ">=1"
+httpx = ">=0.24.0,<1.0.0"
+lmnr-claude-code-proxy = ">=0.2.0"
+opentelemetry-api = ">=1.39.0,<2.0.0"
+opentelemetry-exporter-otlp-proto-grpc = ">=1.39.0,<2.0.0"
+opentelemetry-exporter-otlp-proto-http = ">=1.39.0,<2.0.0"
+opentelemetry-instrumentation = ">=0.54b0,<1.0.0"
+opentelemetry-instrumentation-threading = ">=0.54b0,<1.0.0"
+opentelemetry-sdk = ">=1.39.0,<2.0.0"
+opentelemetry-semantic-conventions = ">=0.62b1,<1.0.0"
+orjson = ">=3.0.0,<4.0.0"
+packaging = ">=22.0,<27.0"
+pydantic = ">=2.0.3,<3.0.0"
+python-dotenv = ">=1.0,<2.0"
+tqdm = ">=4.0,<5.0"
+typing-extensions = ">=4.4.0,<5.0.0"
+wrapt = ">=1.14,<3.0.0"
+
+[[package]]
+name = "lmnr-claude-code-proxy"
+version = "0.2.1"
+description = "Thin proxy server for Claude Code and Laminar tracing"
+optional = false
+python-versions = ">=3.11"
+groups = ["main"]
+files = [
+    {file = "lmnr_claude_code_proxy-0.2.1-cp311-cp311-macosx_10_12_x86_64.whl", hash = "sha256:3f7b052258d61d299cb11a24a3cac35e6b62b50466f2a69a2013560cb2a2c4e5"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:9b3978e6e87b56a3bce39f994b3c3853c78018b8560ae560766b72c935bd10d0"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp311-cp311-manylinux2010_i686.manylinux_2_12_i686.whl", hash = "sha256:b38f7abebc6df1188afc1a040b3b1b7c80fb33c7d9bbf01ccd1a11f9acec51ef"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp311-cp311-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:1a0f4cdaf788f4c65a1c8d8f38aeb28b19e87533d8d4b13da7c2570f92a688ea"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp311-cp311-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:7a12cf2464ebfc172486df6cd72230c26b8eccc7c03600381eb166c1522665e3"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp311-cp311-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:ac3640df9fa92c6cff3b3fdde27613acd1d00366ab7717d2bc4ea15998cbd793"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:216442def8aa2724d061354f98d2dbaa307ff86d92272bf764b0e18fb7bb50f4"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp311-cp311-manylinux_2_28_aarch64.whl", hash = "sha256:b8ad3875a2e7e641097d763445e3cd5643436d63169190a73862a1df69e11b94"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:6b56418477e678f06f379fcb40be264eb8be74e0f8d59130dddd09fde19fd386"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp311-cp311-musllinux_1_2_armv7l.whl", hash = "sha256:dd5e241701a785f529ce95ce19e583d3846e78eb2194bda635b4544e3a89a9e1"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp311-cp311-musllinux_1_2_i686.whl", hash = "sha256:0c7f4e9e71fdeed08caeec213317ef6c8c88767f8b13c1b18bb756d0b9283b9d"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:c4acd4d220ced954697b5e5ca3abe310fc79bfea1338ec40ef1573825308a937"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp311-cp311-win32.whl", hash = "sha256:57e6f45f8df86956595a3ad30e9bdd545bb7bc516d90ef238bf1501b6ccee350"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp311-cp311-win_amd64.whl", hash = "sha256:426bfd52830dc06cdb61104e409e526a2b759ed4b24e27b6b342db257c5c3aec"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp311-cp311-win_arm64.whl", hash = "sha256:67a75cb59251cd145897791a2ad62b5a0dbc608ebe3d6e3fd139606836ad5d92"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp312-cp312-macosx_10_12_x86_64.whl", hash = "sha256:065be0d51ed9c2d9663391b916c2167831e19d010fd395547ee53039413f3d2e"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:c88dda8e430173b6b75284e21127f57a66109aa57e6af3288279ffbe9f5caa2d"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp312-cp312-manylinux2010_i686.manylinux_2_12_i686.whl", hash = "sha256:66f9711ef6bf98a442de12de2e9b37df47ddbda720d1429e84931b521d084dbd"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp312-cp312-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:2ae3ed77e4dafccecdfe9d98d06ff6590dd39106848170168a81d61470c22ab1"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp312-cp312-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:9a2b7332e40811833d537646fda083fb9f4b11affeb4c029f33b02af0caf3ac9"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp312-cp312-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:d5492145959cf7a0029d96668566e29f6d80358feb8361392bc5a96d7667664e"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:5f88cf41484ae50ff5e74e722a6e908421eb6b2ecf92decdf6733091f359527e"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:48822d9e2ff908d58b05b8e41cfa47c7a87ea1c67810335293b1c905dcac034b"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:6d6a392244422fda0a5b0ea388075e06048358bbddf8558af031f47a1caf9b0e"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp312-cp312-musllinux_1_2_armv7l.whl", hash = "sha256:13d696384f74af3bb6a9e787b948322c0bab9b07f7554a750ed16b8dfe8025bb"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp312-cp312-musllinux_1_2_i686.whl", hash = "sha256:8aab73ce5b4c478e62c5f0dfd03dba0366bbbdc84297bb5993af3365420b3579"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:fad8665e41bcf822efdf815d3c5b07ded4b5da7daeb76d4100d5a372ff770226"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp312-cp312-win32.whl", hash = "sha256:c0b35e7fe3b0b46eed2296f66b1e848837fc922cf236dca9850c29baea628020"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp312-cp312-win_amd64.whl", hash = "sha256:0c9bb785e747ce8054162b28ca7055e8200b2e4ef5127befc76542ca6fcca9ff"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp312-cp312-win_arm64.whl", hash = "sha256:42c39effd1900f2eca4378505d172376fc49d797550792702eeb1d23d871cd54"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp313-cp313-macosx_10_12_x86_64.whl", hash = "sha256:c94085bd13abec735e69956afcf98c67b3fb5d10d9a4d402e68939c1034a36bd"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:da4d84a4f4bc38b0f362a54dd63b5852e655e26a27e2f4af4a41dc89a06a169f"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp313-cp313-manylinux2010_i686.manylinux_2_12_i686.whl", hash = "sha256:a3fcaa3e4c3000367332c4fce4cada1c5dab53dff1d8385d79cd80563dad67a9"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp313-cp313-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:41e5d95fc3d9ccaf65e29b83fae7699efc428604ca0b5312f6aad173d3a6ead1"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp313-cp313-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:8a9aa66cba44af20cf0e5851c50a0ef87d2d7269a9f60d16f90a9c6195f44e4b"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp313-cp313-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:57c264a511d25ec1dee6632d237dd0b941fd99c8e3da80e47d9d688e53904bab"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:978421450cee65f71a0941824761ebbae431f945b2c5abf7b1af3969a8998810"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:c4912900e022ff7f522f5bf4b16d7b9b6f35e5ed41ac008942c59d5d889ec65a"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:df8d1923ac72de474c05b8f2b27d2862f4b2bad496030fd6382e35a57e6a4e5d"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp313-cp313-musllinux_1_2_armv7l.whl", hash = "sha256:79e9a22ee18e28d0fc62f13e0360d44d7a7249fcb4c004452eb9ffa1ae16cf47"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp313-cp313-musllinux_1_2_i686.whl", hash = "sha256:5f4b4a348b566e695bba63cdd236545a42e03278db6743a22e7dd046764d7faa"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:c788b450b12e69a8735ed0a572ed1bb3eba09679d2024512c7dcf0ddc8408210"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp313-cp313-win32.whl", hash = "sha256:176bb1f538aef6c281ca33a3d5f31ba08893f35a179be4e71023dee40a1ca6d9"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp313-cp313-win_amd64.whl", hash = "sha256:ea74e33cf8ab574b320cce20b99b2dc18365e35a35e7395c12fedd17ef47196d"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp313-cp313-win_arm64.whl", hash = "sha256:1fb034ba06055d5953691b7f26362aab287e9148a8fe91199dfd24c9d13be8e2"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314-macosx_10_12_x86_64.whl", hash = "sha256:c4b4b8379050283592fdb6877a7f9682eb02445fe9578f7e3a0d902629aedc3f"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:81f556523759130415173be19785e97619126e31ddc7f1d7b3265cd26feaf492"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314-manylinux2010_i686.manylinux_2_12_i686.whl", hash = "sha256:4021f97fc36ab68cb6da937f004fc1200d456f3c84868b6225ede8ddc7e28ba6"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:c25bf67bc81c8887c3119864ccf041621f0fe8de78a8183023ed6bb368ff97e2"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:8b08a70c139cd221c9d40c1d59b5619517139cf0add73fb007d80d9a83201fc3"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:e1a853c3c022f7ce52b04861ffebaabced6bb088a628691a7ab47af651dc50c4"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:d7fe03bee85be7dfeea15934162b1948a390d3c371d7d743b53977de85b7d3f2"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:e181bec60702b1429f3c45684918d229774e6f8325183b4b7f458909648b52f0"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:03ec6cf366807975b1fdc139f9ee10e3c49907434ed5a17856fb87db082fe169"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314-musllinux_1_2_armv7l.whl", hash = "sha256:f3c15fdb2083bc4956aa789320827f01e823c29b7ad49484033c10c50f4be277"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314-musllinux_1_2_i686.whl", hash = "sha256:7899e9af293b9b04ca228ceb07f59a32be1992d7988210ab97f76953ea6c84e4"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:1b1e015e80770ec55603bb3ad4ab190232436299d6b0b60ceb51221c6bb3dd09"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314-win32.whl", hash = "sha256:de1a3ec19da6c7bdf3b0abb3f6308da1aadc2d60b50152c1694f5624061df265"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314-win_amd64.whl", hash = "sha256:3a843ece162c71543d21cfa026c1f30a98cbea31f28896ddc17e45bdf1974d55"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314-win_arm64.whl", hash = "sha256:3dbe910e9f3596ef4fabbcff46e9c695815c7d7e22dc69a19519241095091d2e"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314t-macosx_10_12_x86_64.whl", hash = "sha256:dade7922ab99f3d99dd1b9e5209a6d10627c8f76cee69291c700eec3b1f7ad95"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:2d95acefc224ac7fa5b05a122fe918a49faa66f6956b3a170b20e038c1d49959"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314t-manylinux2010_i686.manylinux_2_12_i686.whl", hash = "sha256:81f7dce2e19490bd8da29eb55bd81b7d1581c6472aae0978e37ab1bb6471cfd8"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314t-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:3fa0e828dea7fa499840de2e4c4ba8b611a4b7dd1156c96aa8368ec438cef95f"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314t-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:7c6809719ca8e6526aa88650c8ac6a600f5e5264aef117a90361fd3f6311793c"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314t-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:7d2fee7084526ff3cdb92399f89172ee0f8aa2496773a377d99db2641dc27135"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:daf7eaab8305f992c73496b61d8b72b4f90c02cc6182d3c6a681384ff66ae4ce"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:6573857e6846d5eb0daf3462d2c1185970db023ffe33dc7425e9a0d72dd30eba"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:71064f58d4097bfbae445455b48ac5c61fbf2da3dc100fb20f7784f09dcb2754"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314t-musllinux_1_2_armv7l.whl", hash = "sha256:6a5185c15452c64072b04596add3d5994a7e96ead24c713d21c83091d26392b7"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314t-musllinux_1_2_i686.whl", hash = "sha256:d6087a43d20244ad39c069cdc857ac1ca2865fa22e51c51156d4643be318363f"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:084b481dc6395cc1b50fb59d7a840367f8b479ca3143525912081d6b478aad25"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314t-win32.whl", hash = "sha256:51e6a5bac3358eb0c6a6de7d9cca831f01e0dedc6b201b78c09d27022bb3fbf5"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314t-win_amd64.whl", hash = "sha256:46879b8cadb4d8ab7659515ec5d47266659ac2c8a8fc52fe28696912baf50892"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp314-cp314t-win_arm64.whl", hash = "sha256:ea18eb4195957b998f72d315f0dbaf3a007840a95b8855aa64d9d734f393ef72"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315-macosx_10_12_x86_64.whl", hash = "sha256:b18d7cc6bdf03c6dc68253152e8bb4b548c93f0961c22339e25f41528ceb15b7"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:47928ee358944585ed5a4b879287d8087f2f2fb3d3c7f7cecec6d2abc7d59b5a"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315-manylinux2010_i686.manylinux_2_12_i686.whl", hash = "sha256:417c3f6a8301d178b9f1687169ec2380d830b51967b7e8f5da74321a57218764"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:eaae8bd5fefa9f54bb487c89bb16a39a4bd85e30f5e539a4aba868d5903f38cc"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:b3469994e59580b20a32120f102953de76e0ba4afc0c3f67ef8fb23a5df64012"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:af600c21265bc07ddfb0a51d07e5069ef48940a8855575f8c972bd6dd0db35e6"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:2ff449905bc6d5ea7ece1c22c3d615bdc6d73ec64309949b787ff93388c138d8"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315-manylinux_2_28_aarch64.whl", hash = "sha256:639a8995f96145326d84c88a693e9f8abf84627bfcc31c11344762aefc8b20f4"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:6741606dffcfbaa15543a917fd3cf82bfab2b3ff6cacb9dc97f26065f45a0459"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315-musllinux_1_2_armv7l.whl", hash = "sha256:184516ecacd5ebce00fc9623cfd1fe47fca6fbe9712057a7a0030800ca02d001"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315-musllinux_1_2_i686.whl", hash = "sha256:db3deb9e8d947009fc76d8e9a3977be42284238e96230d7512b31af97d06698e"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:0aba97f0679bc51212437ad7758c66483b78777c450a64f8b024ce74aff57fa5"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315-win32.whl", hash = "sha256:ee2131f4ab737af14f411a9418488dfd3a8c119f4e08ef5f6413248b41a7baab"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315-win_amd64.whl", hash = "sha256:db72c7c10ea89520dcbd6296f95d08e13a3c3f69ed24509b3d3789d57bbe5671"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315-win_arm64.whl", hash = "sha256:bca7e1cd992c590a1b63dfb69f5b51025afe784e743c54104eac0313bd90db8f"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315t-macosx_10_12_x86_64.whl", hash = "sha256:f8218ae8ccb662ed068831387aeb0971eba80243dd3614a65ff3db575362a3cf"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315t-macosx_11_0_arm64.whl", hash = "sha256:c9b68c4148d4825d717813134ee85107fe1daaca8621e3f8125a43b02b0bf92e"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315t-manylinux2010_i686.manylinux_2_12_i686.whl", hash = "sha256:6ba245530adb0509cf17ee9dedbb547c1ccdcfd728cea5e7071e65c7619fa494"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315t-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:bcf17e6815320b83049d08f0ebd8fb465c696b02b365d5a41bbb54ab7b2a5ee1"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315t-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:9304f23345cee73dd67124afe866d5ea3426fbb542084bc90a9c43000b4e6109"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315t-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:013aa8a2c76c2a64a8ca1e5e71e94390bd88654795dc973fe1daf495c7b56660"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:a513628c9576a38074bfd750402e586b2771983dfe0b49b81184bfdbfc55b840"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315t-manylinux_2_28_aarch64.whl", hash = "sha256:36d964d6dfc15d5da24702d2cfdb8796d91cb10b2a7f483c2a581f110281633c"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315t-musllinux_1_2_aarch64.whl", hash = "sha256:b54fb988f2e8ebf79259e1cba1ceff6f79595f97a1dbea8fc17f3d878fd8c673"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315t-musllinux_1_2_armv7l.whl", hash = "sha256:89723fa3a40423800db812a27e0de741f2fcf0c83648fd60c4b35e92f13cd393"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315t-musllinux_1_2_i686.whl", hash = "sha256:dcbe5a21a841a21785d5dcd3809b11cad729601345cd26e9fcf8d7f8592012dc"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:1ec9c02723305b4a4e532e5396903047e7f24f04115308744c174cd3250c8ee1"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315t-win32.whl", hash = "sha256:0af43acfbb1c3b51ee7d315e1f4fe4e95ea26059728963ecacd13a0c2e925ef8"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315t-win_amd64.whl", hash = "sha256:88e78715493571759ae17829049b97f2c05da7f6aa953588cf58b6ff1b931b95"},
+    {file = "lmnr_claude_code_proxy-0.2.1-cp315-cp315t-win_arm64.whl", hash = "sha256:3acfc76c6cb085f75de0eca9f4d68e0e85aa8408de223812ac2b5660e97b76c0"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp311-pypy311_pp73-macosx_10_12_x86_64.whl", hash = "sha256:d4692ea1725892175472ab423672ff852fe22560c70c640444feb38f4d7f7ae9"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp311-pypy311_pp73-macosx_11_0_arm64.whl", hash = "sha256:ad8331da9ac94cecbeb11189e0d42f6c3478303d9a2aa19b94aadc43310131ed"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp311-pypy311_pp73-manylinux2010_i686.manylinux_2_12_i686.whl", hash = "sha256:24799e0a544029089834100ff5f1c4e9377c10d33bb06f6d2b38a64895a48c7f"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp311-pypy311_pp73-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:ab926e988a15afcaf0e7baab2277d8ddde0a12a68ce49cf60b2f58ed50142dd7"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp311-pypy311_pp73-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:6eaed83f43fa69a7c4d7392e947554932f7987d6a4f17079536ce7a352929069"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp311-pypy311_pp73-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:952e25f0838990cc6995a94409f387077eba9d6c2ba0025bb93d5bec35a1a089"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp311-pypy311_pp73-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:f9ee52cdc22736407e4052ad7af2cf572642bc023ad5336a1f223a5aa83c32aa"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp311-pypy311_pp73-manylinux_2_28_aarch64.whl", hash = "sha256:0fd78852f353fce42b6287aa83f8e94387676ad65a600b3be8fa60070cbe2bd9"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp311-pypy311_pp73-musllinux_1_2_aarch64.whl", hash = "sha256:adaa4917e6338e3b7615c3710776c3222a16fb6b61d12225af7038ea919b2cb4"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp311-pypy311_pp73-musllinux_1_2_armv7l.whl", hash = "sha256:9d385b7f871e130888b5466d6593cb1997f9468289396243d82ac242f5cb1c45"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp311-pypy311_pp73-musllinux_1_2_i686.whl", hash = "sha256:88d748be055a96ac8f1d0597d7855cde10bb09b627a8d6e58b4932e73aa196e9"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp311-pypy311_pp73-musllinux_1_2_x86_64.whl", hash = "sha256:1906e5795fc142c690960b529ef60ea3f6d73a9b526f4b9d325595b2f0dc21b0"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp312-pypy312_pp80-macosx_10_12_x86_64.whl", hash = "sha256:c2cbfd4c7237259703c53af3164a4004fc38408321cebb13a7f13fec6bf295d6"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp312-pypy312_pp80-macosx_11_0_arm64.whl", hash = "sha256:2ff126537d31397988b8d330a94ff5a23cf1247a86c04d8de204d5941bed79b9"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp312-pypy312_pp80-manylinux2010_i686.manylinux_2_12_i686.whl", hash = "sha256:9420122c6a4abeb8a5e6a92598c7f1de0234029123b980f47d7bcb949ede97b7"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp312-pypy312_pp80-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:9b103ae7fe6b345d502d2c000e6e28e2dfa79a03807fe239bbdc6cce5d7f22be"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp312-pypy312_pp80-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:547914adfd5f08f3a339704219ceefdc4b3230f4f9ced97b2290d40339dcb59b"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp312-pypy312_pp80-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:09eb9aa126c1c440ec773cc55474fdc4529e39196a3c3aa32d4f28e1258402ef"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp312-pypy312_pp80-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:b4fe968b8811798f63d71e43b97ae7f4af0e8b28d2102614153a79d6d2157557"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp312-pypy312_pp80-manylinux_2_28_aarch64.whl", hash = "sha256:db6aedcd171f4555935f68d404ecaca47962f85a1bb403dfb99dae4eb1b0de68"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp312-pypy312_pp80-musllinux_1_2_aarch64.whl", hash = "sha256:6edcf5d64217d033d6591e7c4bfd49e7e80afae8fb6ce109d8ad62847984c27a"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp312-pypy312_pp80-musllinux_1_2_armv7l.whl", hash = "sha256:a20b86541b6992179d2eded8916b71a797bc414d70a42aded80a43b2253751e0"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp312-pypy312_pp80-musllinux_1_2_i686.whl", hash = "sha256:d971fd3eefaae49dffb3f98066aaa3081eec148226fe7abc08f2fab498372e73"},
+    {file = "lmnr_claude_code_proxy-0.2.1-pp312-pypy312_pp80-musllinux_1_2_x86_64.whl", hash = "sha256:6d37f8152292c3fca794e6b5c79c5fcfe793cf9c0ed7de53ab73b0bc304cda2a"},
+    {file = "lmnr_claude_code_proxy-0.2.1.tar.gz", hash = "sha256:a2cf0f88b962b2174ad82e10618244e1415a2d7db5c88b9df5e3c44e73eb8460"},
+]
+
+[package.dependencies]
+httpx = ">=0.27.0"
+
+[[package]]
 name = "lxml"
 version = "6.1.3"
 description = "Powerful and Pythonic XML processing library combining libxml2/libxslt with the ElementTree API."
@@ -4920,6 +5204,31 @@ files = [
 opentelemetry-proto = "1.45.2"
 
 [[package]]
+name = "opentelemetry-exporter-otlp-proto-grpc"
+version = "1.45.2"
+description = "OpenTelemetry Collector Protobuf over gRPC Exporter"
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+files = [
+    {file = "opentelemetry_exporter_otlp_proto_grpc-1.45.2-py3-none-any.whl", hash = "sha256:8a48d60835e90536846bd82de487bfbd81bccb5a1b3d0fb82edeea17db07395c"},
+    {file = "opentelemetry_exporter_otlp_proto_grpc-1.45.2.tar.gz", hash = "sha256:9e4a6490ca7711479fec7c519425bc09808abbc9a2a1775528edecf200d19a5a"},
+]
+
+[package.dependencies]
+googleapis-common-protos = ">=1.57,<2.0"
+grpcio = {version = ">=1.75.1,<2.0.0", markers = "python_version >= \"3.14\""}
+opentelemetry-api = ">=1.15,<2.0"
+opentelemetry-exporter-otlp-common = "0.66b2"
+opentelemetry-exporter-otlp-proto-common = "1.45.2"
+opentelemetry-proto = "1.45.2"
+opentelemetry-sdk = ">=1.45.2,<1.46.0"
+typing-extensions = ">=4.6.0"
+
+[package.extras]
+gcp-auth = ["opentelemetry-exporter-credential-provider-gcp (>=0.59b0)"]
+
+[[package]]
 name = "opentelemetry-exporter-otlp-proto-http"
 version = "1.45.2"
 description = "OpenTelemetry Collector Protobuf over HTTP Exporter"
@@ -4962,6 +5271,41 @@ files = [
 opentelemetry-api = ">=1.12,<2.0"
 opentelemetry-sdk = ">=1.45.2,<1.46.0"
 prometheus-client = ">=0.5.0,<1.0.0"
+
+[[package]]
+name = "opentelemetry-instrumentation"
+version = "0.66b2"
+description = "Instrumentation Tools & Auto Instrumentation for OpenTelemetry Python"
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+files = [
+    {file = "opentelemetry_instrumentation-0.66b2-py3-none-any.whl", hash = "sha256:fa9ccfdab147a14af8107d19ef0a7b5015675273c5adced7a1fc38f28b42ec4c"},
+    {file = "opentelemetry_instrumentation-0.66b2.tar.gz", hash = "sha256:02b094150e53b76f5906d75e628dbb3833bbc6e62fa109b5c7ba0c081865e923"},
+]
+
+[package.dependencies]
+opentelemetry-api = ">=1.4,<2.0"
+opentelemetry-semantic-conventions = "0.66b2"
+packaging = ">=18.0"
+wrapt = ">=1.0.0,<3.0.0"
+
+[[package]]
+name = "opentelemetry-instrumentation-threading"
+version = "0.66b2"
+description = "Thread context propagation support for OpenTelemetry"
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+files = [
+    {file = "opentelemetry_instrumentation_threading-0.66b2-py3-none-any.whl", hash = "sha256:647480ef889595d577fea66d0cfcec395cf5d89888bbe05ca9919355797c85a3"},
+    {file = "opentelemetry_instrumentation_threading-0.66b2.tar.gz", hash = "sha256:512e0d4b568eff36ca15a977b507ddc1e64a38f93dbcafa4e701b3555b066991"},
+]
+
+[package.dependencies]
+opentelemetry-api = ">=1.12,<2.0"
+opentelemetry-instrumentation = "0.66b2"
+wrapt = ">=1.0.0,<3.0.0"
 
 [[package]]
 name = "opentelemetry-proto"
@@ -5013,6 +5357,75 @@ files = [
 [package.dependencies]
 opentelemetry-api = "1.45.2"
 typing-extensions = ">=4.5.0"
+
+[[package]]
+name = "orjson"
+version = "3.13.0"
+description = "Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy"
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+files = [
+    {file = "orjson-3.13.0-cp310-cp310-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl", hash = "sha256:4f66eac85b072092e9941c3111882afd7527bf926cbc717038fa3654b582002b"},
+    {file = "orjson-3.13.0-cp310-cp310-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:efa160215c4630836d3b1250af4c7a305acd8239e0d75aff986b8088c2fcacb6"},
+    {file = "orjson-3.13.0-cp310-cp310-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:4e5c8175e1574dcbe446ee654275d353c1d78bbd9a0dc9f209bf35c9df72d171"},
+    {file = "orjson-3.13.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:78a12d4f8d740cc9ae197f5223682e5e960ba61b4fb2ce5a6a3bb54e83fde28e"},
+    {file = "orjson-3.13.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:93c70a5e22bbbbdeafc7b273441e8452a196041d67fd4d9a9c450c66370a8486"},
+    {file = "orjson-3.13.0-cp310-cp310-musllinux_1_2_aarch64.whl", hash = "sha256:7b3bc6b81835ce65f4729ae401607583d41139c6de95bc7453f450f1391d3e7b"},
+    {file = "orjson-3.13.0-cp310-cp310-musllinux_1_2_x86_64.whl", hash = "sha256:6d0684895b119ad167fb4ec05113639dc7f728022deec4756a710e838ed92e7a"},
+    {file = "orjson-3.13.0-cp310-cp310-win_amd64.whl", hash = "sha256:7991921c5da527a963b6d4cffd0e4ea89c7e71d4be0c8be1bfe6edb223ce7d96"},
+    {file = "orjson-3.13.0-cp311-cp311-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl", hash = "sha256:948bad47f2e2e43527f14248364a0e5dee26dd3184691010ec4a1ebeb0fd6771"},
+    {file = "orjson-3.13.0-cp311-cp311-macosx_15_0_arm64.whl", hash = "sha256:1807c2fa49d393c7ee95fd1ef1b39cbb24aa3ccd81f30b84503ba59407666960"},
+    {file = "orjson-3.13.0-cp311-cp311-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:637dbca1fccffe83780e806fbc0f17427c0c59bf822528eb0acc8f0aa9f19acb"},
+    {file = "orjson-3.13.0-cp311-cp311-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:554948becd1110123ef9f6a6e1310fd92b2d07d2cbac6dbf65df3de75702e736"},
+    {file = "orjson-3.13.0-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:dd9d9a101bd8dbfad112170f009cd155e52bb8c936468821a0d03cbb96c0e426"},
+    {file = "orjson-3.13.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:89bcf2d4bc6c9a7e1763c8cf534f38712e66b76a0fefda7fb7785462f0d635e4"},
+    {file = "orjson-3.13.0-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:a79cdc4934fe81f593072c94e13da3095e9d41c2deef8f6ff2901794ca1c5042"},
+    {file = "orjson-3.13.0-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:50a5202ba388b3850ba24437951727d3aa6d79a21964a30ae8dc6a059a5fd34c"},
+    {file = "orjson-3.13.0-cp311-cp311-win_amd64.whl", hash = "sha256:a0377d6962fa431c93ecd78fdea771bb62ec545b24ee0c5d4e32acf2260af259"},
+    {file = "orjson-3.13.0-cp311-cp311-win_arm64.whl", hash = "sha256:1d84820b2ec4ac975cba482214032de5b0dbdd17046170c98e642ef9c4a4ee4b"},
+    {file = "orjson-3.13.0-cp312-cp312-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl", hash = "sha256:fb8644dc6d705e1269ed2842bf4dbe2b4e50d670de503bf79d5cef3a5148a4c7"},
+    {file = "orjson-3.13.0-cp312-cp312-macosx_15_0_arm64.whl", hash = "sha256:6ff2a2c67f35202f7d823753d38ad371a9b7fc297567cdfff4420e763cb9f6f8"},
+    {file = "orjson-3.13.0-cp312-cp312-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:65c4e0e106ccc7265b488385659117a6805c37d042f737558ecd68aa0c67ad8f"},
+    {file = "orjson-3.13.0-cp312-cp312-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:fbbad6b9b1da43f25c1f5b20cd5a268e028a2fc95d5a8d1ade6059973bc71584"},
+    {file = "orjson-3.13.0-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:ae1d895cf7bbfd50ef34bb63bb727b14514f259f3e3f8dd010783bd38e864c6e"},
+    {file = "orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:bceadfd314bd238f584fc229a4bbaf0e573597e7a026dec5429fbf29fd66c641"},
+    {file = "orjson-3.13.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:b74c30e56346aad067937d766846ee74c231d1d18aad3f324e9b9261de3b2d5e"},
+    {file = "orjson-3.13.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:4329c19b8a25693f60a77b867c9d2a3ab637b20e36f5b7bea7f5acb492b44b15"},
+    {file = "orjson-3.13.0-cp312-cp312-win_amd64.whl", hash = "sha256:b571236d8393edcd3236e07423f762bfcf571f852aad667a3bce9e7b755e0790"},
+    {file = "orjson-3.13.0-cp312-cp312-win_arm64.whl", hash = "sha256:8594956a75223f657e1e68c568c0eeb3dd145f02cd6b78a47fd9a8095dbc4eae"},
+    {file = "orjson-3.13.0-cp313-cp313-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl", hash = "sha256:64e8f345048d988c8b68d3882e5d41028fca1219a9939b32e4a77be34c8ae8e3"},
+    {file = "orjson-3.13.0-cp313-cp313-macosx_15_0_arm64.whl", hash = "sha256:ded33b972cffdaf4ca0ac917338ab61d2bb10d68987dbcae641c313fbfdbf499"},
+    {file = "orjson-3.13.0-cp313-cp313-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:45e34deb3437509f4ec9888dd9ee5dc426cfe21be10f1eb4ea3a9e4d33034f9e"},
+    {file = "orjson-3.13.0-cp313-cp313-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:9825b954155b345c4759f24e5f8d652b9aec2261bb5d4e1abe06bba0a1200535"},
+    {file = "orjson-3.13.0-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:b081f0e7b600ff24513dec4ca75507fa05e904607847e386e8310d5b7b96b6c7"},
+    {file = "orjson-3.13.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:cbed5f4c4b88d94bcc36115f4c3bb3aa25da1563a5c3328aa3acebce2b083040"},
+    {file = "orjson-3.13.0-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:e9b61676116f755126b90e740a9cff36b91562f47ec330056cc88cc3b9f02f4b"},
+    {file = "orjson-3.13.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:3ef75ed7e81dae34a3649f82df52cd85f9ac839a7d6ec78ab355b33b3b27ef7f"},
+    {file = "orjson-3.13.0-cp313-cp313-win_amd64.whl", hash = "sha256:4ee06e53b998c71ce3eb93b86222912fdd9dcced685ac64d4525d36fac338ea4"},
+    {file = "orjson-3.13.0-cp313-cp313-win_arm64.whl", hash = "sha256:89efecad02515df7f318d0613b5dfd6d2a1acd323a2b8294712789a715945525"},
+    {file = "orjson-3.13.0-cp314-cp314-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl", hash = "sha256:a7bfc7db961c7d96cb75889dc6a1e4ae1e91d87ee61da564f582bd742b8dfeef"},
+    {file = "orjson-3.13.0-cp314-cp314-macosx_15_0_arm64.whl", hash = "sha256:91d933e668ff0ffe164d7c2daec36beba6d1ce7fadb71538fbe142a71f8a1e6e"},
+    {file = "orjson-3.13.0-cp314-cp314-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:6c8bfe728b81b0fd58a3c7f3f9c5a113f87f2992c9948e0f28707aafd737c0bc"},
+    {file = "orjson-3.13.0-cp314-cp314-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:e8e05549f3b30f9d8a8e28c5aba11cc2a4b90b90961ec685ca58444b0815fc09"},
+    {file = "orjson-3.13.0-cp314-cp314-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:c749ab3ac30b5ab1ffb7677f8b92eacfdfdc5260210baa398f845bc3714c05d8"},
+    {file = "orjson-3.13.0-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:58a9619d88f8818d9ab6b39d70d203789457ba13c1ed5d274f33ce9ae7e81a36"},
+    {file = "orjson-3.13.0-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:2715c4808d1571029ed18fd07a82140bf3ba7def0dc89f8d015c416e3649bf87"},
+    {file = "orjson-3.13.0-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:08bf722f923d2100bc5e5a5dcf72c656db557049c1bea26582fdd5dd9d5395a1"},
+    {file = "orjson-3.13.0-cp314-cp314-win_amd64.whl", hash = "sha256:6adcaa85d79977659a448b4123a88eb33511a11ed2db243535ad7ea88a6668e0"},
+    {file = "orjson-3.13.0-cp314-cp314-win_arm64.whl", hash = "sha256:83705c12b4afde10c62a5dd3fe6fdb21b7900bd0dcd5af1c85612ae94d0ee590"},
+    {file = "orjson-3.13.0-cp315-cp315-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl", hash = "sha256:5ef4d4157392a0439b74f7e49e5636b4ea43d9616bd0884effc0195fffcaa2d5"},
+    {file = "orjson-3.13.0-cp315-cp315-macosx_15_0_arm64.whl", hash = "sha256:84d87e322e1674408f85adea63f11aa19201eba082755aec20ebc217f493bbd2"},
+    {file = "orjson-3.13.0-cp315-cp315-manylinux_2_39_aarch64.whl", hash = "sha256:8c2ac5c09b017c484df1b4c68b2cf250b4e8ba08204cb58e7cd6cbbc71a9c902"},
+    {file = "orjson-3.13.0-cp315-cp315-manylinux_2_39_armv7l.whl", hash = "sha256:51d11525bc3ca736fa97ce4e4c7da9999cc00bf261522bede43b4e7531bd7965"},
+    {file = "orjson-3.13.0-cp315-cp315-manylinux_2_39_i686.whl", hash = "sha256:ac81530647c3423107cf61c3481e91f57134e9ddfb6ef83f5150ccbdcbc3a3ee"},
+    {file = "orjson-3.13.0-cp315-cp315-manylinux_2_39_x86_64.whl", hash = "sha256:0526a3456db67b264c6d661b5f090077f326b6cd074d0ef53a72763595dec5d7"},
+    {file = "orjson-3.13.0-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:dd61e64802d51d1e4f16531c64536354fc3bc67932dc0cff254044f72bf0f187"},
+    {file = "orjson-3.13.0-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:c5e3ccaac3106e8fa6e2f2f6962449d7c757d7b067e41b395a19d6f0d6cec892"},
+    {file = "orjson-3.13.0-cp315-cp315-win_amd64.whl", hash = "sha256:7804dd1d6161da0e53b284c2aebf20f23e78eaac617300803e1467d1828d987f"},
+    {file = "orjson-3.13.0-cp315-cp315-win_arm64.whl", hash = "sha256:f5c05a8fee59309f537590a1ff12d3c1009c485e96a50a9ac60dd085c09d0fc0"},
+    {file = "orjson-3.13.0.tar.gz", hash = "sha256:d1de5eb04485110c5da4c657e49168995d55e076b1ce60f1a042e254f4186c4f"},
+]
 
 [[package]]
 name = "packaging"
@@ -6439,14 +6852,14 @@ filelock = ">=3.16.1"
 
 [[package]]
 name = "python-dotenv"
-version = "0.21.1"
+version = "1.2.4"
 description = "Read key-value pairs from a .env file and set them as environment variables"
 optional = false
-python-versions = ">=3.7"
+python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "python-dotenv-0.21.1.tar.gz", hash = "sha256:1c93de8f636cde3ce377292818d0e440b6e45a82f215c3744979151fa8151c49"},
-    {file = "python_dotenv-0.21.1-py3-none-any.whl", hash = "sha256:41e12e0318bebc859fcc4d97d4db8d20ad21721a6aa5047dd59f090391cb549a"},
+    {file = "python_dotenv-1.2.4-py3-none-any.whl", hash = "sha256:42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc"},
+    {file = "python_dotenv-1.2.4.tar.gz", hash = "sha256:f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0"},
 ]
 
 [package.extras]
@@ -8707,4 +9120,4 @@ testing = ["coverage[toml]", "zope.event", "zope.testing"]
 [metadata]
 lock-version = "2.1"
 python-versions = "~3.14"
-content-hash = "615b50fcd88c00177bd891fe16776ae16a3cb597d7d43da92abfeef99277e9b1"
+content-hash = "401e045dc946eb765f960fea33c258a9cf2cc99e75148cef2762a5c5d4729e52"

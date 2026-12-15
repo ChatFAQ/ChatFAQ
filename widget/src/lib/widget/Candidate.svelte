@@ -5,6 +5,7 @@
     import MessageText from "./MessageText.svelte";
     import Attachment from "./Attachment.svelte";
     import EmbeddedMessage from "./EmbeddedMessage.svelte";
+    import ConversationFeedback from "./ConversationFeedback.svelte";
     import Logo from "./Logo.svelte";
     import { SpeechInput, SpeechOutput, type RecognitionConstructor, type Utterance, type UtteranceConstructor } from "./speech";
     import { referenceImages, safeHttpUrl } from "./urls";
@@ -64,8 +65,18 @@
     let fullScreen = $state(false);
     let fitToParent = $state(false);
     let onlyChat = $state(false);
+    let noMenu = $state(false);
+    let noMaximize = $state(false);
+    let noFeedbackToast = $state(false);
+    let noCopyToClipboard = $state(false);
+    let enableConversationFeedback = $state(false);
     let stickInputPrompt = $state(false);
     let splitScreenUrl = $state<string | null>(null);
+    let iframeTakeover = $state(false);
+    let iframeDelay = 0;
+    let takeoverTimer: ReturnType<typeof setTimeout> | undefined;
+    let feedbackToast = $state(false);
+    let feedbackToastTimer: ReturnType<typeof setTimeout> | undefined;
     let splitWidth = $state(50);
     let candidateElement = $state<HTMLElement>();
     let hostElement: HTMLElement | undefined;
@@ -87,7 +98,10 @@
     let awaitingReply = $state(false);
     let allowAttachments = $state(true);
     let previewMode = $state(false);
-    let embeddedTypes = $state<Record<string, { src?: string; scrolling?: string }>>({});
+    let embeddedTypes = $state<Record<string, {
+        src?: string; scrolling?: string; fullWidth?: boolean;
+        mobileNoMargins?: boolean; desktopNoMargins?: boolean; noPadding?: boolean;
+    }>>({});
     let scope = $state("");
     let log = $state<HTMLElement>();
     let selectionGeneration = 0;
@@ -102,6 +116,14 @@
 
     /** A broker may stream updates for one stack; replace by stack_id, as Vue does. */
     function receive(message: WidgetMessage) {
+        // Cawl's broker controls the iframe takeover; the old prop alone never triggered it.
+        if (!iframeTakeover && !takeoverTimer
+            && message.stack?.some((layer) => layer.type === "showIframeFullScreen")) {
+            takeoverTimer = setTimeout(() => {
+                iframeTakeover = true;
+                takeoverTimer = undefined;
+            }, iframeDelay * 1000);
+        }
         const firstBrokerReply = message.sender?.type === "bot" && !brokerHasReplied;
         if (message.sender?.type === "bot") brokerHasReplied = true;
         const index = message.stack_id
@@ -138,6 +160,7 @@
 
     /** Keep async history responses from an older selection out of the active chat. */
     async function selectConversation(item: Conversation) {
+        resetTakeover();
         const id = String(item.platform_conversation_id);
         // Keep the last usable chat even when another history selection is still loading.
         restorePoint ??= {
@@ -192,6 +215,7 @@
     }
 
     function newConversation() {
+        resetTakeover();
         const id = String(Math.floor(Math.random() * 1_000_000_000));
         ++selectionGeneration;
         restorePoint = undefined;
@@ -247,6 +271,22 @@
         splitOverride = true;
         splitWidth = 50;
         splitScreenUrl = safeHttpUrl(value, window.location.origin);
+        if (!splitScreenUrl) resetTakeover();
+    }
+
+    /** A new conversation or removed iframe must not inherit a pending broker takeover. */
+    function resetTakeover() {
+        clearTimeout(takeoverTimer);
+        takeoverTimer = undefined;
+        iframeTakeover = false;
+    }
+
+    /** Show Vue's feedback confirmation unless the Cawl-specific opt-out is set. */
+    function notifyFeedbackSent() {
+        if (noFeedbackToast) return;
+        feedbackToast = true;
+        clearTimeout(feedbackToastTimer);
+        feedbackToastTimer = setTimeout(() => (feedbackToast = false), 3000);
     }
 
     /** Reset at the message before the selected human turn, as Vue does. */
@@ -267,6 +307,7 @@
 
     /** A conversation is created by the first broker reply, not by opening the socket. */
     async function toggleHistory() {
+        if (noMenu) return;
         historyOpen = !historyOpen;
         if (!historyOpen || !connection) return;
         try {
@@ -433,11 +474,18 @@
                 fullScreen = options.fullScreen === true;
                 fitToParent = options.fitToParent === true;
                 onlyChat = options.onlyChat === true;
+                noMenu = options.noMenu === true;
+                noMaximize = options.noMaximize === true;
+                noFeedbackToast = options.noFeedbackToast === true;
+                noCopyToClipboard = options.noCopyToClipboard === true;
+                enableConversationFeedback = options.enableConversationFeedback === true;
+                const delay = Number(options.showIframeFullScreenDelaySeconds);
+                iframeDelay = Number.isFinite(delay) && delay > 0 ? Math.min(delay, 2147483) : 0;
                 stickInputPrompt = options.stickInputPrompt === true;
                 if (!splitOverride) splitScreenUrl = safeHttpUrl(options.splitScreenIframe, window.location.origin);
                 opened = fullScreen || fitToParent;
                 maximized = !fullScreen && options.startSmallMode !== true;
-                historyOpen = !onlyChat && options.startWithHistoryClosed !== true && window.innerWidth > 600;
+                historyOpen = !onlyChat && !noMenu && options.startWithHistoryClosed !== true && window.innerWidth > 600;
                 hideSources = options.hideSources === true;
                 sourcesFirst = options.sourcesFirst === true;
                 enableResend = options.enableResend === true;
@@ -449,7 +497,7 @@
                 notRenderableStackTypes = Array.isArray(options.notRenderableStackTypes)
                     ? options.notRenderableStackTypes.filter((value): value is string => typeof value === "string") : [];
                 embeddedTypes = typeof options.customIFramedMsgs === "object" && options.customIFramedMsgs
-                    ? options.customIFramedMsgs as Record<string, { src?: string; scrolling?: string }> : {};
+                     ? options.customIFramedMsgs as typeof embeddedTypes : {};
                 themeStyle = document.createElement("style");
                 // Backend CSS is written for :root. Never let a candidate's
                 // theme overwrite another widget or the host document.
@@ -582,6 +630,8 @@
         void initialize();
         return () => {
             disposed = true;
+            resetTakeover();
+            clearTimeout(feedbackToastTimer);
             stopSplitResize();
             document.removeEventListener("request-text-message-send", requestedText);
             document.removeEventListener("request-message-send", requestedMessage);
@@ -604,11 +654,12 @@
 <section bind:this={candidateElement} class="candidate" class:dark class:full-screen={fullScreen} class:fit-to-parent={fitToParent}
     class:maximized class:history-open={historyOpen} class:only-chat={onlyChat}
     class:stick-input-prompt={stickInputPrompt} class:split-screen={!!splitScreenUrl}
+    class:iframe-takeover={!!splitScreenUrl && iframeTakeover}
     style:--split-ratio={splitWidth / 100}
     aria-label="ChatFAQ widget">
     <div class="conversation-pane chat-wrapper">
     {#if !onlyChat}<header>
-        <button class="history-toggle" type="button" aria-label={widgetText(language, "showhistory")}
+        {#if !noMenu}<button class="history-toggle" type="button" aria-label={widgetText(language, "showhistory")}
             aria-expanded={historyOpen} onclick={() => void toggleHistory()}>
             {#if historyOpen}
                 <svg class="desktop-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -622,10 +673,15 @@
                     <path d="M5 17H19M5 12H19M5 7H19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
             {/if}
-        </button>
+        </button>{/if}
         <strong>{title}</strong>
         {#if subtitle}<span>{subtitle}</span>{/if}
-        {#if !fullScreen}
+        {#if enableConversationFeedback}
+            {#key currentId}
+                <ConversationFeedback {connection} conversationId={currentId} {language} {previewMode} />
+            {/key}
+        {/if}
+        {#if !fullScreen && !noMaximize}
             <button class="size-toggle" type="button" aria-label={widgetText(language, maximized ? "minimize" : "maximize")}
                 onclick={() => (maximized = !maximized)}>
                 {#if maximized}
@@ -638,6 +694,8 @@
                     </svg>
                 {/if}
             </button>
+        {/if}
+        {#if !fullScreen}
             <button class="close-widget" type="button" aria-label={widgetText(language, "close")} onclick={() => (opened = false)}>
                 <svg width="24" height="25" viewBox="0 0 24 25" fill="none" aria-hidden="true">
                     <path d="M19 10.5L12 16.5L5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -645,7 +703,7 @@
             </button>
         {/if}
     </header>{/if}
-    {#if historyOpen}
+    {#if historyOpen && !noMenu}
         <nav aria-label={widgetText(language, "conversationhistory")}>
             <button class="new-conversation" type="button" onclick={newConversation} disabled={busy}>
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -773,9 +831,14 @@
             {@const firstType = layers[0]?.type}
             {@const iframeConfig = firstType === message.stack?.[0]?.type ? embeddedTypes[firstType] : undefined}
             {#if layers.length || feedbackGroups.byTarget.has(index)}
-            <div class="message-entry stack-wrapper stacks" class:human={message.sender?.type === "human"}
-                class:rich={["file_upload", "file_download", "star_rating", "text_feedback"].includes(firstType)}
-                class:attachment-entry={firstType === "file_download"}
+             <div class="message-entry stack-wrapper stacks" class:human={message.sender?.type === "human"}
+                 class:rich={["file_upload", "file_download", "star_rating", "text_feedback"].includes(firstType)}
+                 class:embedded-frame={!!iframeConfig?.src}
+                 class:full-width={iframeConfig?.fullWidth === true}
+                 class:mobile-no-margins={iframeConfig?.mobileNoMargins === true}
+                 class:desktop-no-margins={iframeConfig?.desktopNoMargins === true}
+                 class:no-padding={iframeConfig?.noPadding === true}
+                 class:attachment-entry={firstType === "file_download"}
                 class:uploaded-entry={firstType === "file_uploaded"}
                 class:feedback-text={firstType === "text_feedback"}
                 class:has-attached-feedback={feedbackGroups.byTarget.has(index)}>
@@ -836,7 +899,8 @@
                             ["thumbs_rating", "star_rating", "text_feedback"].includes(part.type)))}
                     {#if target && typeof target.id === "number"}
                         <Feedback {connection} source={message.id} target={target.id} {language}
-                            copyText={String(target.stack?.find((part) => ["message", "message_chunk", "text"].includes(part.type))?.payload?.content ?? "")} />
+                            onFeedbackSent={notifyFeedbackSent}
+                            copyText={noCopyToClipboard ? "" : String(target.stack?.find((part) => ["message", "message_chunk", "text"].includes(part.type))?.payload?.content ?? "")} />
                     {/if}
                 {:else if (layer.type === "star_rating" || layer.type === "text_feedback")
                     && connection && typeof message.id === "number"}
@@ -867,7 +931,8 @@
                 {#each feedbackGroups.byTarget.get(index) ?? [] as attached}
                     {#if attached.type === "thumbs_rating"}
                         <Feedback {connection} source={attached.source} target={attached.target} {language}
-                            copyText={String(message.stack?.find((part) => ["message", "message_chunk", "text"].includes(part.type))?.payload?.content ?? "")} />
+                            onFeedbackSent={notifyFeedbackSent}
+                            copyText={noCopyToClipboard ? "" : String(message.stack?.find((part) => ["message", "message_chunk", "text"].includes(part.type))?.payload?.content ?? "")} />
                     {:else}
                         <StructuredFeedback {connection} source={attached.source} target={attached.target}
                             type={attached.type} data={attached.data} {language} />
@@ -917,11 +982,12 @@
         {/if}
     </form>
     <p class="status" role="status">{widgetText(language, connected ? "connected" : "disconnected")}</p>
+    {#if feedbackToast}<p class="feedback-toast" role="status">{widgetText(language, "feedbacksent")}</p>{/if}
     </div>
     {#if splitScreenUrl}
-        <div class="split-divider" role="slider" tabindex="0" aria-label="Chat panel width"
+        {#if !iframeTakeover}<div class="split-divider" role="slider" tabindex="0" aria-label="Chat panel width"
             aria-orientation="horizontal" aria-valuemin="20" aria-valuemax="80" aria-valuenow={Math.round(splitWidth)}
-            onpointerdown={startSplitResize} onkeydown={resizeSplitWithKeyboard}></div>
+            onpointerdown={startSplitResize} onkeydown={resizeSplitWithKeyboard}></div>{/if}
         <div class="split-iframe"><iframe src={splitScreenUrl} title="Split-screen content" allowfullscreen></iframe></div>
     {/if}
 </section>
@@ -1014,6 +1080,17 @@
     .history-footer:not(:has(> button[aria-pressed])) .brand { margin-top: 0; }
     .messages { grid-row: 2; overflow-y: auto; padding: 30px 24px 24px 25px; background-color: inherit; backdrop-filter: inherit; }
     .message-entry { margin-bottom: 16px; }
+    /* Match Vue's iframe card and allow per-message layout flags to override it. */
+    .message-entry.embedded-frame { box-sizing: border-box; padding: 9px 15px; border-radius: 6px; background: var(--chatfaq-color-chatMessageBot-background-light, #cac2da); }
+    .candidate.dark .message-entry.embedded-frame { background: var(--chatfaq-color-chatMessageBot-background-dark, #4d4160); }
+    .message-entry.embedded-frame.full-width { width: 100%; max-width: 100%; }
+    .message-entry.embedded-frame.no-padding { padding: 0; }
+    @media (max-width: 600px) {
+        .message-entry.embedded-frame.mobile-no-margins { width: calc(100% - 10px); max-width: calc(100% - 10px); margin-inline: 5px; }
+    }
+    @media (min-width: 601px) {
+        .message-entry.embedded-frame.desktop-no-margins { width: calc(100% - 10px); max-width: calc(100% - 10px); margin-inline: 5px; }
+    }
     /* Vue gives non-text broker stacks their own padded card, not the browser's native controls. */
     .message-entry.rich { width: fit-content; max-width: min(570px, calc(100% - 62px)); padding: 9px 15px; border-radius: 6px; background: var(--chatfaq-color-chatMessageBot-background-light, #cac2da); line-height: 19px; }
     .message-entry.rich.attachment-entry { width: 300px; }
@@ -1076,6 +1153,7 @@
     :global(.candidate .message-entry.has-attached-feedback:has(.feedback label) .with-sources) { padding-bottom: 20px; }
     .messages .unsupported { border: 1px dashed #ba841b; background: #fff9eb; }
     .error { position: absolute; bottom: 88px; right: 0; z-index: 1; padding: .5rem 1rem; color: #a12020; background: white; }
+    .feedback-toast { position: absolute; bottom: 90px; right: 24px; z-index: 2; padding: 8px 14px; border-radius: 6px; background: var(--chatfaq-color-chatMessageBot-background-light, #cac2da); }
     .candidate.stick-input-prompt .chat-prompt-wrapper { position: sticky; bottom: 0; z-index: 1; }
     /* Divide only the space remaining after the history rail and drag handle. */
     .candidate.split-screen { grid-template-columns: minmax(0, calc((100% - 8px) * var(--split-ratio))) 8px minmax(0, 1fr); }
@@ -1107,4 +1185,10 @@
         header .size-toggle { display: none !important; }
         header .close-widget { display: grid !important; }
     }
+    /* A broker takeover temporarily gives the iframe the whole widget, even with history open. */
+    .candidate.split-screen.iframe-takeover { grid-template-columns: minmax(0, 1fr); }
+    .candidate.split-screen.iframe-takeover .conversation-pane,
+    .candidate.split-screen.iframe-takeover nav,
+    .candidate.split-screen.iframe-takeover.history-open::after { display: none; }
+    .candidate.split-screen.iframe-takeover .split-iframe { grid-column: 1 / -1; grid-row: 1 / -1; }
 </style>

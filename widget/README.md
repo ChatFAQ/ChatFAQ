@@ -93,6 +93,20 @@ Next we will explain all the widget's possible parameters:
 
 `stickInputPrompt`: if the input text should be sticked to the bottom of the chat, by default the input text will be sticked to the bottom of the chat but if for instance you choose to fit the widget to the parents height then the input text can disappear from the view.
 
+### Optional Cawl-compatible features
+
+These settings default to off for other projects:
+
+- `noMenu`: hide the history menu and its toggle.
+- `noMaximize`: hide the maximize/minimize control (the mobile close control remains available).
+- `noFeedbackToast`: suppress the confirmation toast after per-message feedback.
+- `noCopyToClipboard`: hide the copy-message action beside per-message feedback.
+- `showIframeFullScreen`: retained as a legacy embed option; in the original Cawl widget, this prop alone did not activate takeover. A broker layer with type `showIframeFullScreen` makes the configured split-screen iframe take over the widget.
+- `showIframeFullScreenDelaySeconds`: delay that broker-triggered takeover in seconds; defaults to zero. A new conversation or removal of the iframe cancels pending takeover.
+- `enableConversationFeedback`: show a conversation-level feedback form, separate from per-message ratings. It POSTs the public `conversation_id`, selected tags and optional comment to `/back/api/broker/conversation-feedback/`. The backend stores submissions even when optional Laminar tracing is not configured.
+
+The backend exports conversation feedback to Laminar only if `LMNR_PROJECT_API_KEY` is set. `LMNR_BASE_URL`, `LMNR_HTTP_PORT`, and `LMNR_GRPC_PORT` are optional for custom/self-hosted Laminar instances. Export happens after the database commit and never blocks feedback persistence if telemetry fails.
+
 `initialConversationMetadata`: stringify JSON object with arbitrary metadata that will be sent and accessible in the SDK's FSM
 
 `customIFramedMsgs`: It is possible to customize the messages coming from the SDK's FSM, you can pass a JSON object with the following structure:

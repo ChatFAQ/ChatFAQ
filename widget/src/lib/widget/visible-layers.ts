@@ -7,6 +7,6 @@ export function visibleLayers(
     showToolMessages: boolean,
 ): WidgetMessage["stack"] {
     return stack.filter((layer) =>
-        !["gtm_tag", "close_conversation", ...hiddenTypes].includes(layer.type)
+        !["gtm_tag", "close_conversation", "showIframeFullScreen", ...hiddenTypes].includes(layer.type)
         && (showToolMessages || !["tool_use", "tool_result"].includes(layer.type)));
 }
