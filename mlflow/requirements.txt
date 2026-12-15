@@ -1,0 +1,6 @@
+# MLflow server (UI, tracking API, traces, evaluation datasets).
+mlflow==3.18.1
+# PostgreSQL driver for MLflow's SQLAlchemy store.
+psycopg[binary]==3.3.10
+# The gate in front of MLflow (uvicorn and starlette come with mlflow).
+httpx==0.29.0

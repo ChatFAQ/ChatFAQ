@@ -28,7 +28,7 @@ class RPCRetrieverRequestSerializerTest(SimpleTestCase):
 
 
 class BotConsumerContextTests(TransactionTestCase):
-    """Keep the internal RPC identifier separate from Laminar's public session."""
+    """Keep the internal RPC identifier separate from the public MLflow session."""
 
     def test_serialized_context_includes_both_conversation_ids(self):
         """The FSM needs the PK for RPC and the platform ID for trace correlation."""

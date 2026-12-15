@@ -5,6 +5,8 @@ images:
   - id: back
     context: .
     dockerfile: back/Dockerfile
+  - id: mlflow
+    context: mlflow
 
 components:
   - id: admin
@@ -19,8 +21,17 @@ components:
     image: back
     envs: [back]
     size_hint: ram >= 1g
+  - id: mlflow
+    image: mlflow
+    envs: [mlflow]
+    size_hint: ram >= 1g
 
 ingresses:
+  - match:
+      prefix: '/mlflow/'
+    target:
+      component: mlflow
+      port: 5000
   - match:
       prefix: '/'
     target:
@@ -50,6 +61,8 @@ resources:
   pg_databases:
     - id: psql
       cluster: psql
+    - id: mlflow
+      cluster: psql
 
 envs:
   admin:
@@ -78,10 +91,15 @@ envs:
     GOOGLE_API_KEY: '${{ secrets::GOOGLE_API_KEY }}'
     OPENAI_API_KEY: '${{ secrets::OPENAI_API_KEY }}'
     ANTHROPIC_API_KEY: '${{ secrets::ANTHROPIC_API_KEY }}'
-    LMNR_PROJECT_API_KEY: '${{ secrets::LMNR_PROJECT_API_KEY }}'
-    LMNR_BASE_URL: '${{ vars::LMNR_BASE_URL }}'
-    LMNR_HTTP_PORT: '${{ vars::LMNR_HTTP_PORT }}'
-    LMNR_GRPC_PORT: '${{ vars::LMNR_GRPC_PORT }}'
+    # Widget feedback is attached to the FSM's traces in MLflow (internal URL).
+    MLFLOW_TRACKING_URI: '${{ components::mlflow.private_url }}/mlflow'
+    MLFLOW_TRACKING_TOKEN: '${{ secrets::MLFLOW_GATE_TOKEN }}'
+    MLFLOW_EXPERIMENT_NAME: 'activeseed'
     USE_RAY: 'False'
     INTERNAL_WS_URL: '${{ vars::INTERNAL_WS_URL }}'
     BACKEND_TOKEN: '${{ secrets::BACKEND_TOKEN }}'
+  mlflow:
+    MLFLOW_DATABASE_URL: '${{ resources::pg_databases.mlflow.url }}'
+    # The gate checks ChatFAQ logins and tokens against the backend.
+    CHATFAQ_AUTH_URL: '${{ components::back.private_url }}/back/api/people/'
+    MLFLOW_GATE_TOKEN: '${{ secrets::MLFLOW_GATE_TOKEN }}'

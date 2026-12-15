@@ -51,7 +51,7 @@ chat-rag = {path = "../chat_rag", develop = true}
 networkx = "*"
 markdown = "*"
 procrastinate = "~3.10"
-lmnr = "^0.9.4"
+mlflow-skinny = "^3.18.1"
 
 [tool.poetry.group.ml]
 optional = true

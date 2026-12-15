@@ -196,7 +196,7 @@ class BotConsumer(CustomAsyncConsumer, metaclass=BrokerMetaClass):
 
         return {
             "conversation_id": self.conversation.pk,
-            # Laminar feedback uses this public ID; keep the PK for RPC/LLM calls.
+            # MLflow sessions use this public ID; keep the PK for RPC/LLM calls.
             "platform_conversation_id": conv.platform_conversation_id,
             "initial_conversation_metadata": self.conversation.initial_conversation_metadata,
             "user_id": self.user_id,
