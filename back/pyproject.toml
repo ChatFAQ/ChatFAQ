@@ -51,6 +51,7 @@ chat-rag = { path = "../chat_rag", develop = true }
 networkx = "*"
 markdown = "*"
 procrastinate = "~3.10"
+lmnr = "^0.9.4"
 [tool.poetry.group.dev.dependencies]
 black = "*"
 isort = "*"

@@ -1,6 +1,7 @@
 from django.db import models
 from back.common.models import ChangesMixin
 from django.utils import timezone
+from django.contrib.postgres.fields import ArrayField
 
 
 class ConsumerRoundRobinQueue(ChangesMixin):
@@ -92,3 +93,13 @@ class RemoteSDKParsers(ChangesMixin):
 
     def __str__(self):
         return self.parser_name
+
+
+class ConversationFeedback(ChangesMixin):
+    """Keep conversation-level feedback separate from votes on individual messages."""
+
+    conversation = models.ForeignKey(
+        "broker.Conversation", on_delete=models.CASCADE, related_name="feedbacks"
+    )
+    tags = ArrayField(models.CharField(max_length=1000), default=list, blank=True)
+    comment = models.TextField(blank=True, default="")

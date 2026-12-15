@@ -1,52 +1,28 @@
 {
-    "name": "nuxt-app",
+    "name": "chatfaq-admin",
+    "version": "0.0.1",
     "private": true,
     "type": "module",
+    "packageManager": "pnpm@10.29.2",
     "scripts": {
-        "build": "nuxt build",
-        "dev": "nuxt dev",
-        "start": "nuxt start",
-        "generate": "nuxt generate",
-        "preview": "nuxt preview",
-        "postinstall": "nuxt prepare"
-    },
-    "devDependencies": {
-        "@element-plus/nuxt": "^1.1.4",
-        "@intlify/unplugin-vue-i18n": "^11.0.1",
-        "dayjs": "^1.11.23",
-        "element-plus": "^2.11.2",
-        "nuxt": "3.19.x",
-        "vue-i18n": "^11.1.12"
+        "dev": "pnpm --dir ../widget run package && node scripts/copy-widget.mjs && vite dev --port 3000 --host",
+        "build": "pnpm --dir ../widget run package && node scripts/copy-widget.mjs && vite build",
+        "test": "node --test tests/*.test.mjs",
+        "preview": "vite preview --port 3000 --host",
+        "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
     },
     "dependencies": {
-        "@averjs/nuxt-compression": "^1.2.2",
-        "@babel/traverse": ">=7.28.4",
-        "@element-plus/icons-vue": "^2.3.2",
-        "@model-w/axios": "*",
-        "@model-w/preset-nuxt3": "*",
-        "@model-w/proxy": "*",
-        "@model-w/sentry": "*",
-        "@nuxtjs/sentry": "*",
-        "@pinia/nuxt": "^0.11.2",
-        "@vuelidate/core": "2.0.x",
-        "@vuelidate/validators": "2.0.x",
-        "@vueuse/core": "^13.9.0",
-        "chatfaq-widget": "^0.2.15",
-        "defu": "^6.1.4",
-        "http-proxy-middleware": "^3.0.5",
-        "jsdom": "27.0.x",
-        "mapbox-gl": "^3.15.0",
-        "mitt": "^3.0.1",
-        "pinia": "3.0.x",
-        "plyr": "^3.8.3",
-        "postcss": ">=8.5.6",
-        "sass": "1.89.x",
-        "sass-loader": "^16.0.5",
-        "swiper": "^12.0.1",
-        "undici": "^7.16.0",
-        "vite-svg-loader": "5.1.x",
-        "vue": "3.5.x",
-        "vue3-carousel": "^0.16.0",
-        "wasync": "^0.1.1"
+        "@model-w/preset-sveltekit": "~2026.10.1",
+        "@sentry/sveltekit": "11.3.x",
+        "chatfaq-widget": "link:../widget"
+    },
+    "devDependencies": {
+        "@sveltejs/adapter-node": "5.5.x",
+        "@sveltejs/kit": "2.70.x",
+        "@sveltejs/vite-plugin-svelte": "7.3.x",
+        "svelte": "5.57.x",
+        "svelte-check": "4.7.x",
+        "typescript": "5.9.x",
+        "vite": "8.3.x"
     }
 }

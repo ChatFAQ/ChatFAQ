@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 from .models.message import Message, UserFeedback, AdminReview, Conversation
-from .models import ConsumerRoundRobinQueue, RemoteSDKParsers
+from .models import ConsumerRoundRobinQueue, ConversationFeedback, RemoteSDKParsers
 import time
 
 
@@ -25,6 +25,13 @@ class UserFeedbackAdmin(admin.ModelAdmin):
     list_display = ["id", "message_source", "message_target", "feedback_data"]
 
 
+class ConversationFeedbackAdmin(admin.ModelAdmin):
+    """Expose submitted reports without editing what users actually sent."""
+
+    list_display = ["id", "conversation", "tags", "comment"]
+    readonly_fields = ["id", "conversation", "tags", "comment"]
+
+
 class AdminReviewAdmin(admin.ModelAdmin):
     list_display = ["id", "message_id", "gen_review_val", "gen_review_type", "ki_review_data"]
 
@@ -35,3 +42,4 @@ admin.site.register(AdminReview, AdminReviewAdmin)
 admin.site.register(Conversation)
 admin.site.register(ConsumerRoundRobinQueue)
 admin.site.register(RemoteSDKParsers)
+admin.site.register(ConversationFeedback, ConversationFeedbackAdmin)
