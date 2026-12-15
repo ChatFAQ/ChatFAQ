@@ -10,6 +10,13 @@ const output = ts.transpileModule(source, {
 const { mergeHistory, messageRenderKey, waitingForReply } = await import(
     `data:text/javascript;base64,${Buffer.from(output).toString("base64")}`
 );
+const feedbackSource = readFileSync(new URL("../src/lib/widget/feedback-groups.ts", import.meta.url), "utf8");
+const feedbackOutput = ts.transpileModule(feedbackSource, {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+}).outputText;
+const { groupFeedback } = await import(
+    `data:text/javascript;base64,${Buffer.from(feedbackOutput).toString("base64")}`
+);
 
 function message(stack_id, content) {
     return {
@@ -55,4 +62,18 @@ test("reopening history blocks a second send until the bot finishes", () => {
     assert.equal(waitingForReply([human, chunk]), true);
     assert.equal(waitingForReply([human, done]), false);
     assert.equal(waitingForReply([human, { ...message("bot", "unknown"), last: undefined }]), true);
+});
+
+test("reopened legacy feedback keeps its database source and answer target", () => {
+    const saved = [
+        { ...message("answer", "saved answer"), id: 21 },
+        { ...message("legacy-feedback", ""), id: 22,
+            stack: [{ type: "thumbs_rating_without_details", payload: { merge_to_prev: true } }] },
+    ];
+    const restored = mergeHistory(saved, []);
+    assert.deepEqual(restored.map((entry, index) => messageRenderKey(entry, index)),
+        ["stack:answer", "stack:legacy-feedback"]);
+    assert.deepEqual(groupFeedback(restored).byTarget.get(0)?.map(({ source, target, type }) =>
+        [source, target, type]), [[22, 21, "thumbs_rating_without_details"]]);
+    assert.deepEqual([...groupFeedback(restored).attached], [1]);
 });

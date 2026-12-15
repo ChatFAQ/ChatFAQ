@@ -1,6 +1,6 @@
 import type { WidgetMessage } from "./transport";
 
-type FeedbackType = "thumbs_rating" | "star_rating" | "text_feedback";
+type FeedbackType = "thumbs_rating" | "thumbs_rating_without_details" | "star_rating" | "text_feedback";
 export interface AttachedFeedback {
     source: number;
     target: number;
@@ -8,7 +8,9 @@ export interface AttachedFeedback {
     data: Record<string, unknown>;
 }
 
-const feedbackTypes = new Set<string>(["thumbs_rating", "star_rating", "text_feedback"]);
+const feedbackTypes = new Set<string>([
+    "thumbs_rating", "thumbs_rating_without_details", "star_rating", "text_feedback",
+]);
 
 /** Match Vue's merge_to_prev without moving unrelated layers or changing feedback IDs. */
 export function groupFeedback(messages: WidgetMessage[]): {

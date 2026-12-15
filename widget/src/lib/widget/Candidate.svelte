@@ -893,20 +893,21 @@
                             </svg>
                         </label>
                     </div>
-                {:else if layer.type === "thumbs_rating" && connection && typeof message.id === "number"}
+                {:else if (layer.type === "thumbs_rating" || layer.type === "thumbs_rating_without_details")
+                    && connection && typeof message.id === "number"}
                     {@const target = [...messages.slice(0, index)].reverse().find((previous) =>
                         typeof previous.id === "number" && !previous.stack?.some((part) =>
-                            ["thumbs_rating", "star_rating", "text_feedback"].includes(part.type)))}
+                            ["thumbs_rating", "thumbs_rating_without_details", "star_rating", "text_feedback"].includes(part.type)))}
                     {#if target && typeof target.id === "number"}
                         <Feedback {connection} source={message.id} target={target.id} {language}
-                            onFeedbackSent={notifyFeedbackSent}
+                            noDetails={layer.type === "thumbs_rating_without_details"} onFeedbackSent={notifyFeedbackSent}
                             copyText={noCopyToClipboard ? "" : String(target.stack?.find((part) => ["message", "message_chunk", "text"].includes(part.type))?.payload?.content ?? "")} />
                     {/if}
                 {:else if (layer.type === "star_rating" || layer.type === "text_feedback")
                     && connection && typeof message.id === "number"}
                     {@const target = [...messages.slice(0, index)].reverse().find((previous) =>
                         typeof previous.id === "number" && !previous.stack?.some((part) =>
-                            ["thumbs_rating", "star_rating", "text_feedback"].includes(part.type)))}
+                            ["thumbs_rating", "thumbs_rating_without_details", "star_rating", "text_feedback"].includes(part.type)))}
                     {#if target && typeof target.id === "number"}
                         <StructuredFeedback {connection} source={message.id} target={target.id}
                             type={layer.type} data={layer.payload ?? {}} {language} />
@@ -929,9 +930,9 @@
             {#if connection && feedbackGroups.byTarget.has(index)}
               <div class="attached-feedback">
                 {#each feedbackGroups.byTarget.get(index) ?? [] as attached}
-                    {#if attached.type === "thumbs_rating"}
+                    {#if attached.type === "thumbs_rating" || attached.type === "thumbs_rating_without_details"}
                         <Feedback {connection} source={attached.source} target={attached.target} {language}
-                            onFeedbackSent={notifyFeedbackSent}
+                            noDetails={attached.type === "thumbs_rating_without_details"} onFeedbackSent={notifyFeedbackSent}
                             copyText={noCopyToClipboard ? "" : String(message.stack?.find((part) => ["message", "message_chunk", "text"].includes(part.type))?.payload?.content ?? "")} />
                     {:else}
                         <StructuredFeedback {connection} source={attached.source} target={attached.target}

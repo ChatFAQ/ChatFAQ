@@ -41,3 +41,19 @@ test("standalone feedback, mixed stacks and missing IDs remain independent", () 
     assert.equal(result.attached.size, 0);
     assert.equal(result.byTarget.size, 0);
 });
+
+test("legacy no-details thumbs attach to the answer without changing later feedback targets", () => {
+    const result = groupFeedback([
+        message(1, "message"), message(2, "thumbs_rating_without_details", true),
+        message(3, "star_rating", true),
+        message(4, "message"), message(5, "thumbs_rating_without_details"),
+        message(6, "thumbs_rating", true),
+    ]);
+    assert.deepEqual([...result.attached], [1, 2, 5]);
+    assert.deepEqual(result.byTarget.get(0)?.map(({ source, target, type }) => [source, target, type]), [
+        [2, 1, "thumbs_rating_without_details"], [3, 1, "star_rating"],
+    ]);
+    assert.deepEqual(result.byTarget.get(3)?.map(({ source, target, type }) => [source, target, type]), [
+        [6, 4, "thumbs_rating"],
+    ]);
+});
