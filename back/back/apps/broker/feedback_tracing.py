@@ -1,4 +1,4 @@
-"""Export the standard widget feedback without including arbitrary client JSON."""
+"""Export message and conversation feedback without blocking persistence."""
 
 import logging
 from contextlib import nullcontext
@@ -33,7 +33,7 @@ def _feedback_fields(data):
 
 
 def send_feedback_to_laminar(feedback):
-    """Export a saved event only if its messages identify one public session."""
+    """Export saved message feedback only for a single public session."""
     try:
         client = _client()
         if client is None:
@@ -59,3 +59,29 @@ def send_feedback_to_laminar(feedback):
             client.set_span_attributes({"feedback.id": str(feedback.pk)})
     except Exception:  # noqa: BLE001 - feedback persistence must survive telemetry
         logger.warning("Unable to export feedback to Laminar")
+
+
+def send_conversation_feedback_to_laminar(feedback):
+    """Export saved conversation feedback independently of message votes."""
+    try:
+        client = _client()
+        if client is None:
+            return
+        span = conversation_span(
+            "internal_tester_feedback",
+            feedback.conversation.platform_conversation_id,
+            input=feedback.comment or None,
+        )
+        if isinstance(span, nullcontext):
+            return
+        with span:
+            client.set_span_attributes(
+                {
+                    "lmnr.span.type": "feedback",
+                    "feedback.source": "diagnostic_grid_v1",
+                    "feedback.tags": feedback.tags,
+                    "feedback.comment": feedback.comment,
+                }
+            )
+    except Exception:  # noqa: BLE001 - telemetry must never fail an API write
+        logger.warning("Unable to export conversation feedback to Laminar")

@@ -2,6 +2,8 @@ node_modules
 chatfaq-widget-*
 *.log*
 .nuxt
+.svelte-kit
+build
 .nitro
 .cache
 .output

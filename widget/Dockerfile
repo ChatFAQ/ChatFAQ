@@ -1,18 +1,9 @@
 FROM modelw/base:2026.10
 
-COPY --chown=user .npmrc package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-
-RUN modelw-docker install
-
+COPY --chown=user package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN CI=true corepack pnpm install --frozen-lockfile --ignore-scripts
 COPY --chown=user . .
-
-ARG NUXT_PUBLIC_CHATFAQ_API
-ENV NUXT_PUBLIC_CHATFAQ_API=$NUXT_PUBLIC_CHATFAQ_API
-ARG NUXT_PUBLIC_CHATFAQ_WS
-ENV NUXT_PUBLIC_CHATFAQ_WS=$NUXT_PUBLIC_CHATFAQ_WS
-ARG NUXT_PUBLIC_BASE_URL
-ENV NUXT_PUBLIC_BASE_URL=$NUXT_PUBLIC_BASE_URL
-
+RUN corepack pnpm run test
 RUN modelw-docker build
 
 CMD ["modelw-docker", "serve"]

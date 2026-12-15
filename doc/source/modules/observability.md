@@ -63,5 +63,12 @@ rating and maximum, a comment truncated to 2,000 characters, and at most
 the feedback record ID. Arbitrary client-supplied feedback JSON is **not**
 exported. Export failures do not prevent feedback from being saved.
 
-This covers the standard widget feedback model only. Cawl's
-conversation-level feedback needs a separate adapter and is not included.
+## Conversation feedback
+
+The opt-in conversation-level form added in the Svelte widget stores tags and
+an optional comment separately from message `UserFeedback`. After its POST
+commits, the backend attempts to export an `internal_tester_feedback` span
+under the same public conversation ID. The span carries the selected tags and
+comment. Both exporters use the optional backend Laminar helper: missing
+credentials or export failures never prevent either feedback record from
+being saved.

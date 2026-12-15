@@ -1,0 +1,5 @@
+/* Keep the standalone demo full-viewport without imposing styles on npm consumers. */
+html, body {
+    margin: 0;
+    min-height: 100%;
+}

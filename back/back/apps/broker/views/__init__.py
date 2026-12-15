@@ -3,8 +3,8 @@ from io import BytesIO
 from zipfile import ZipFile
 
 import django_filters
-from django.db import transaction
 from django.db.models import Avg, Count, Q
+from django.db import transaction
 from django.db.models.functions import Trunc
 from django.http import HttpResponse, JsonResponse
 from django_filters.rest_framework import DjangoFilterBackend
@@ -20,13 +20,17 @@ from rest_framework.viewsets import GenericViewSet
 from back.config.storage_backends import select_private_storage
 
 from ...language_model.stats import calculate_general_stats, calculate_response_stats
-from ..feedback_tracing import send_feedback_to_laminar
+from ..feedback_tracing import (
+    send_conversation_feedback_to_laminar,
+    send_feedback_to_laminar,
+)
 from ..models import ConsumerRoundRobinQueue
 from ..models.message import AdminReview, AgentType, Conversation, Message, UserFeedback
 from ..serializers import (
     AdminReviewSerializer,
     ConsumerRoundRobinQueueSerializer,
     ConversationMessagesSerializer,
+    ConversationFeedbackSerializer,
     ConversationSerializer,
     StatsSerializer,
     UserFeedbackSerializer,
@@ -324,6 +328,19 @@ class Stats(APIView):
             },
             safe=False,
         )
+
+
+class ConversationFeedbackView(CreateAPIView):
+    """Keep Cawl's conversation-feedback API available to opt-in widget embeds."""
+
+    serializer_class = ConversationFeedbackSerializer
+    permission_classes = [AllowAny]
+
+    def perform_create(self, serializer):
+        """Send telemetry only after persistence, so export cannot block storage."""
+        feedback = serializer.save()
+        # Export only committed feedback; Laminar failures never roll back the POST.
+        transaction.on_commit(lambda: send_conversation_feedback_to_laminar(feedback))
 
 
 class FileUploadView(APIView):

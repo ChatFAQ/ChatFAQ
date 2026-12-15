@@ -28,19 +28,23 @@ Install project dependencies:
 
     pnpm install --frozen-lockfile
 
+The widget's Svelte source and standalone demo both live in `widget/`.
+Run `pnpm install --frozen-lockfile --ignore-scripts` before
+`pnpm run package` to build its ESM, UMD, and CSS artifacts independently
+of the Admin.
+Import `ChatfaqWidgetCustomElement` from `chatfaq-widget` and its stylesheet
+from `chatfaq-widget/style.css`. The Vue implementation is not shipped.
+
 ## Run
 
-First of all, create a `.env` file with the needed variables set. You can see an example of those on [.env_example](.env_example) file. Next you can see the explanation of each variable:
-
-`NUXT_PUBLIC_CHATFAQ_API`: The address for the HTTP of the back-end server.
-
-`NUXT_PUBLIC_CHATFAQ_WS`:  The address for the WS of the back-end server.
-
-Run the example:
+Run the SvelteKit demo from the `widget/` directory:
 
     pnpm run dev
 
-This will run a node server which will serve an empty webpage with just the Widget integrated on it, if you navigate to http://localhost:3000
+Open `http://localhost:3000/demo?widget_id=<configuration-id>`. The demo
+uses the page origin for the HTTP API and WebSocket by default; set
+`PUBLIC_CHATFAQ_WS` to override the WebSocket origin. For an external host,
+pass `chatfaqApi` and `chatfaqWs` as widget attributes or constructor options.
 
 ## Usage
 
@@ -89,6 +93,20 @@ Next we will explain all the widget's possible parameters:
 
 `stickInputPrompt`: if the input text should be sticked to the bottom of the chat, by default the input text will be sticked to the bottom of the chat but if for instance you choose to fit the widget to the parents height then the input text can disappear from the view.
 
+### Optional Cawl-compatible features
+
+These settings default to off for other projects:
+
+- `noMenu`: hide the history menu and its toggle.
+- `noMaximize`: hide the maximize/minimize control (the mobile close control remains available).
+- `noFeedbackToast`: suppress the confirmation toast after per-message feedback.
+- `noCopyToClipboard`: hide the copy-message action beside per-message feedback.
+- `showIframeFullScreen`: retained as a legacy embed option; in the original Cawl widget, this prop alone did not activate takeover. A broker layer with type `showIframeFullScreen` makes the configured split-screen iframe take over the widget.
+- `showIframeFullScreenDelaySeconds`: delay that broker-triggered takeover in seconds; defaults to zero. A new conversation or removal of the iframe cancels pending takeover.
+- `enableConversationFeedback`: show a conversation-level feedback form, separate from per-message ratings. It POSTs the public `conversation_id`, selected tags and optional comment to `/back/api/broker/conversation-feedback/`. The backend stores submissions even when optional Laminar tracing is not configured.
+
+The backend exports conversation feedback to Laminar only if `LMNR_PROJECT_API_KEY` is set. `LMNR_BASE_URL`, `LMNR_HTTP_PORT`, and `LMNR_GRPC_PORT` are optional for custom/self-hosted Laminar instances. Export happens after the database commit and never blocks feedback persistence if telemetry fails.
+
 `initialConversationMetadata`: stringify JSON object with arbitrary metadata that will be sent and accessible in the SDK's FSM
 
 `customIFramedMsgs`: It is possible to customize the messages coming from the SDK's FSM, you can pass a JSON object with the following structure:
@@ -124,6 +142,7 @@ The widget will intercept any message with the type `<MESSAGE_TYPE>` and will re
 
 <script>
     import { ChatfaqWidget } from "chatfaq-widget";
+    import "chatfaq-widget/style.css";
 
     const config = {
         element: "#chatfaq-widget",
@@ -161,6 +180,7 @@ The widget will intercept any message with the type `<MESSAGE_TYPE>` and will re
     }
 
     const chatfaqWidget = new ChatfaqWidget(config);
+    chatfaqWidget.mount();
 
 </script>
 ```
@@ -175,6 +195,7 @@ If you declare data attributes and a config object and its keys collide, then th
 
 <script>
     import { ChatfaqWidgetCustomElement } from "chatfaq-widget";
+    import "chatfaq-widget/style.css";
     customElements.define("chatfaq-widget", ChatfaqWidgetCustomElement)
 </script>
 
