@@ -1,0 +1,32 @@
+{
+    "name": "activeseed-chatfaq-front",
+    "version": "0.0.1",
+    "private": true,
+    "type": "module",
+    "packageManager": "pnpm@10.29.2",
+    "scripts": {
+        "dev": "node scripts/copy-widget.mjs && vite dev --port 3000 --host",
+        "build": "pnpm run build:widget && node scripts/copy-widget.mjs && vite build",
+        "build:widget": "svelte-kit sync && vite build --config vite.widget.config.ts && vite build --config vite.widget-package.config.ts",
+        "test": "node --test tests/*.test.mjs",
+        "preview": "vite preview --port 3000 --host",
+        "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+    },
+    "dependencies": {
+        "@model-w/preset-sveltekit": "~2026.10.1",
+        "@sentry/sveltekit": "11.3.x",
+        "chatfaq-widget": "link:../widget",
+        "highlight.js": "^11.11.1",
+        "markdown-it": "^14.1.0"
+    },
+    "devDependencies": {
+        "@sveltejs/adapter-node": "5.5.x",
+        "@sveltejs/kit": "2.70.x",
+        "@sveltejs/vite-plugin-svelte": "7.3.x",
+        "@types/markdown-it": "^14.1.2",
+        "svelte": "5.57.x",
+        "svelte-check": "4.7.x",
+        "typescript": "5.9.x",
+        "vite": "8.3.x"
+    }
+}

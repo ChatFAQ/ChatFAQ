@@ -97,8 +97,8 @@ services:
 
   widget:
     build:
-      context: widget
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: front/Dockerfile
     image: chatfaq_widget
     container_name: chatfaq_widget
     depends_on:

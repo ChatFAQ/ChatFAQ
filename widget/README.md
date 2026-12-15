@@ -28,6 +28,12 @@ Install project dependencies:
 
     pnpm install --frozen-lockfile
 
+The widget builds from the sibling `front/` Svelte source. `pnpm run package`
+installs its dependencies with `--frozen-lockfile --ignore-scripts` if necessary;
+skipping install scripts avoids building this widget recursively.
+Import `ChatfaqWidgetCustomElement` from `chatfaq-widget` and its stylesheet
+from `chatfaq-widget/style.css`. The Vue implementation is not shipped.
+
 ## Run
 
 First of all, create a `.env` file with the needed variables set. You can see an example of those on [.env_example](.env_example) file. Next you can see the explanation of each variable:
@@ -124,6 +130,7 @@ The widget will intercept any message with the type `<MESSAGE_TYPE>` and will re
 
 <script>
     import { ChatfaqWidget } from "chatfaq-widget";
+    import "chatfaq-widget/style.css";
 
     const config = {
         element: "#chatfaq-widget",
@@ -161,6 +168,7 @@ The widget will intercept any message with the type `<MESSAGE_TYPE>` and will re
     }
 
     const chatfaqWidget = new ChatfaqWidget(config);
+    chatfaqWidget.mount();
 
 </script>
 ```
@@ -175,6 +183,7 @@ If you declare data attributes and a config object and its keys collide, then th
 
 <script>
     import { ChatfaqWidgetCustomElement } from "chatfaq-widget";
+    import "chatfaq-widget/style.css";
     customElements.define("chatfaq-widget", ChatfaqWidgetCustomElement)
 </script>
 

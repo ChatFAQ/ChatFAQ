@@ -21,6 +21,7 @@ downloads/
 eggs/
 .eggs/
 lib/
+!/front/src/lib/
 !back/back/apps/fsm/lib/
 !back/back/apps/broker/lib/
 lib64/
@@ -142,6 +143,7 @@ cython_debug/
 
 # Logs
 /front/logs
+/front/static/widget/
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -255,3 +257,4 @@ chat_rag/examples/
 
 # Local agent instructions
 /AGENTS.md
+front/widget-package/dist/
