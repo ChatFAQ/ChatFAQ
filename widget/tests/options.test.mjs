@@ -36,6 +36,10 @@ test("Cawl-specific options accept embed flags and backend settings without affe
     assert.equal(options.enableConversationFeedback, true);
     assert.equal(options.showIframeFullScreenDelaySeconds, 4);
     assert.equal(resolveWidgetOptions({}, {}).enableConversationFeedback, undefined);
+    assert.ok(optionNames.includes("blockMobileLandscape"));
+    assert.equal(resolveWidgetOptions({}, {}).blockMobileLandscape, undefined);
+    assert.equal(resolveWidgetOptions({}, { blockMobileLandscape: "true" }).blockMobileLandscape, true);
+    assert.equal(resolveWidgetOptions({}, { blockMobileLandscape: "false" }).blockMobileLandscape, false);
 });
 
 test("embed options preserve Vue's truthy scalar and server-priority JSON merge", () => {
