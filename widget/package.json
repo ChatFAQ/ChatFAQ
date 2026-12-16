@@ -6,9 +6,11 @@
     "packageManager": "pnpm@10.29.2",
     "main": "./dist/chatfaq-widget.umd.js",
     "module": "./dist/chatfaq-widget.mjs",
-    "files": ["dist/chatfaq-widget.*", "style.css"],
+    "types": "./chatfaq-widget.d.ts",
+    "files": ["dist/chatfaq-widget.*", "chatfaq-widget.d.ts", "style.css"],
     "exports": {
         ".": {
+            "types": "./chatfaq-widget.d.ts",
             "import": "./dist/chatfaq-widget.mjs",
             "require": "./dist/chatfaq-widget.umd.js"
         },
