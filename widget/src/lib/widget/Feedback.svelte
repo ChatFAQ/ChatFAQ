@@ -3,9 +3,9 @@
     import { loadFeedback, saveFeedback, type ChatConnection, type UserFeedback } from "./transport";
     import { widgetText, type WidgetLanguage } from "./i18n";
 
-    let { connection, source, target, language = "en", copyText = "", onFeedbackSent = () => {} }: {
+    let { connection, source, target, language = "en", copyText = "", noDetails = false, onFeedbackSent = () => {} }: {
         connection: ChatConnection; source: number; target: number; language?: WidgetLanguage;
-        copyText?: string; onFeedbackSent?: () => void;
+        copyText?: string; noDetails?: boolean; onFeedbackSent?: () => void;
     } = $props();
     let feedback = $state<UserFeedback | null>(null);
     let choice = $state<"positive" | "negative" | null>(null);
@@ -28,7 +28,7 @@
         return () => { disposed = true; };
     });
 
-    /** Vue saves the thumb first, then patches the comment on the same record. */
+    /** Vue saves a normal thumb first, but finalizes a no-details thumb immediately. */
     async function submit(value: "positive" | "negative", finish = false) {
         if (pending || finalized) return;
         pending = true;
@@ -51,13 +51,13 @@
 <div class="feedback" aria-label={widgetText(language, "messagefeedback")}>
     <div class="controls">
         <button type="button" aria-label={widgetText(language, "positivefeedback")} aria-pressed={choice === "positive"}
-            disabled={pending || finalized} onclick={() => void submit("positive")}>
+            disabled={pending || finalized} onclick={() => void submit("positive", noDetails)}>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M2 7C2 6.44772 2.44772 6 3 6H4.66667V14H3C2.44772 14 2 13.5523 2 13V7Z M4.66602 7.33333V12.6667L5.65832 13.3282C6.31539 13.7662 7.08742 14 7.87712 14H10.1246C11.5912 14 12.8427 12.9398 13.0838 11.4932L13.6112 8.3288C13.8144 7.10973 12.8743 6 11.6384 6H9.33268 M9.33268 6L9.7908 3.70944C9.90994 3.11371 9.56684 2.5225 8.9905 2.33038C8.42178 2.14081 7.80021 2.39827 7.53212 2.93447L5.33268 7.33333H4.66602" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
         </button>
         <button type="button" aria-label={widgetText(language, "negativefeedback")} aria-pressed={choice === "negative"}
-            disabled={pending || finalized} onclick={() => void submit("negative")}>
+            disabled={pending || finalized} onclick={() => void submit("negative", noDetails)}>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M14 9C14 9.55228 13.5523 10 13 10H11.3333V2H13C13.5523 2 14 2.44772 14 3V9Z M11.334 8.66667V3.33333L10.3417 2.6718C9.68461 2.23375 8.91258 2 8.12288 2H5.87537C4.40885 2 3.15728 3.06024 2.91618 4.5068L2.38878 7.6712C2.18561 8.89027 3.12569 10 4.36157 10H6.66732 M6.66732 10L6.2092 12.2906C6.09006 12.8863 6.43316 13.4775 7.0095 13.6696C7.57822 13.8592 8.19979 13.6017 8.46788 13.0655L10.6673 8.66667H11.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>

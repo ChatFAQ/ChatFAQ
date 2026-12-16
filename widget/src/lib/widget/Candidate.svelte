@@ -18,6 +18,7 @@
     import { scopedCustomCss } from "./custom-css";
     import { groupFeedback } from "./feedback-groups";
     import { visibleLayers } from "./visible-layers";
+    import { isMobileLandscape } from "./viewport";
     import {
         ChatTransport, deleteConversations, downloadConversations, getWidgetUserId,
         loadConversations, loadMessages, loadWidgetConfig, renameConversation,
@@ -48,6 +49,9 @@
     let subtitle = $state("");
     let draft = $state("");
     let viewportWidth = $state(1024);
+    let viewportHeight = $state(768);
+    let blockMobileLandscape = $state(false);
+    const landscapeBlocked = $derived(blockMobileLandscape && isMobileLandscape(viewportWidth, viewportHeight));
     let promptIndex = -1;
     let connected = $state(false);
     let busy = $state(true);
@@ -101,6 +105,7 @@
     let embeddedTypes = $state<Record<string, {
         src?: string; scrolling?: string; fullWidth?: boolean;
         mobileNoMargins?: boolean; desktopNoMargins?: boolean; noPadding?: boolean;
+        dynamicHeight?: boolean; messages?: string[];
     }>>({});
     let scope = $state("");
     let log = $state<HTMLElement>();
@@ -113,6 +118,20 @@
     const notifyMessages = () => document.dispatchEvent(
         new CustomEvent("chatfaq-messages-change", { detail: messages }),
     );
+
+    /** Keep iframe follow-ups local and unique even if rotation recreates the frame. */
+    function showIframeMessages(sourceId: string, texts: string[]) {
+        if (messages.some((entry) => entry.iframe_source_stack_id === sourceId)) return;
+        messages = [...messages, ...texts.map((text): WidgetMessage => ({
+            stack_id: crypto.randomUUID(),
+            sender: { type: "bot", platform: "WS" },
+            stack: [{ type: "message", payload: { content: text } }],
+            iframe_source_stack_id: sourceId,
+            last: true,
+        }))];
+        notifyMessages();
+        log?.scrollTo({ top: log.scrollHeight });
+    }
 
     /** A broker may stream updates for one stack; replace by stack_id, as Vue does. */
     function receive(message: WidgetMessage) {
@@ -479,6 +498,7 @@
                 noFeedbackToast = options.noFeedbackToast === true;
                 noCopyToClipboard = options.noCopyToClipboard === true;
                 enableConversationFeedback = options.enableConversationFeedback === true;
+                blockMobileLandscape = options.blockMobileLandscape === true;
                 const delay = Number(options.showIframeFullScreenDelaySeconds);
                 iframeDelay = Number.isFinite(delay) && delay > 0 ? Math.min(delay, 2147483) : 0;
                 stickInputPrompt = options.stickInputPrompt === true;
@@ -647,10 +667,16 @@
     });
 </script>
 
-<svelte:window bind:innerWidth={viewportWidth} />
+<svelte:window bind:innerWidth={viewportWidth} bind:innerHeight={viewportHeight} />
 
 <div bind:this={hostElement} class="candidate-host" class:fit-to-parent={fitToParent} data-chatfaq-theme-scope={scope}>
 {#if opened}
+{#if landscapeBlocked}
+<div class="landscape-notice" role="alert">
+    <strong>{widgetText(language, "landscapewarning")}</strong>
+    <p>{widgetText(language, "portraitinstruction")}</p>
+</div>
+{:else}
 <section bind:this={candidateElement} class="candidate" class:dark class:full-screen={fullScreen} class:fit-to-parent={fitToParent}
     class:maximized class:history-open={historyOpen} class:only-chat={onlyChat}
     class:stick-input-prompt={stickInputPrompt} class:split-screen={!!splitScreenUrl}
@@ -842,8 +868,10 @@
                 class:uploaded-entry={firstType === "file_uploaded"}
                 class:feedback-text={firstType === "text_feedback"}
                 class:has-attached-feedback={feedbackGroups.byTarget.has(index)}>
-            {#if iframeConfig?.src}
+                {#if iframeConfig?.src}
                 <EmbeddedMessage source={iframeConfig.src} stack={layers} {maximized}
+                    dynamicHeight={iframeConfig.dynamicHeight === true} messages={iframeConfig.messages}
+                    onFollowUp={(texts) => showIframeMessages(messageRenderKey(message, index), texts)}
                     scrolling={iframeConfig.scrolling === "yes" || iframeConfig.scrolling === "no"
                         ? iframeConfig.scrolling : "auto"} />
                 {:else}
@@ -893,20 +921,21 @@
                             </svg>
                         </label>
                     </div>
-                {:else if layer.type === "thumbs_rating" && connection && typeof message.id === "number"}
+                {:else if (layer.type === "thumbs_rating" || layer.type === "thumbs_rating_without_details")
+                    && connection && typeof message.id === "number"}
                     {@const target = [...messages.slice(0, index)].reverse().find((previous) =>
                         typeof previous.id === "number" && !previous.stack?.some((part) =>
-                            ["thumbs_rating", "star_rating", "text_feedback"].includes(part.type)))}
+                            ["thumbs_rating", "thumbs_rating_without_details", "star_rating", "text_feedback"].includes(part.type)))}
                     {#if target && typeof target.id === "number"}
                         <Feedback {connection} source={message.id} target={target.id} {language}
-                            onFeedbackSent={notifyFeedbackSent}
+                            noDetails={layer.type === "thumbs_rating_without_details"} onFeedbackSent={notifyFeedbackSent}
                             copyText={noCopyToClipboard ? "" : String(target.stack?.find((part) => ["message", "message_chunk", "text"].includes(part.type))?.payload?.content ?? "")} />
                     {/if}
                 {:else if (layer.type === "star_rating" || layer.type === "text_feedback")
                     && connection && typeof message.id === "number"}
                     {@const target = [...messages.slice(0, index)].reverse().find((previous) =>
                         typeof previous.id === "number" && !previous.stack?.some((part) =>
-                            ["thumbs_rating", "star_rating", "text_feedback"].includes(part.type)))}
+                            ["thumbs_rating", "thumbs_rating_without_details", "star_rating", "text_feedback"].includes(part.type)))}
                     {#if target && typeof target.id === "number"}
                         <StructuredFeedback {connection} source={message.id} target={target.id}
                             type={layer.type} data={layer.payload ?? {}} {language} />
@@ -929,9 +958,9 @@
             {#if connection && feedbackGroups.byTarget.has(index)}
               <div class="attached-feedback">
                 {#each feedbackGroups.byTarget.get(index) ?? [] as attached}
-                    {#if attached.type === "thumbs_rating"}
+                    {#if attached.type === "thumbs_rating" || attached.type === "thumbs_rating_without_details"}
                         <Feedback {connection} source={attached.source} target={attached.target} {language}
-                            onFeedbackSent={notifyFeedbackSent}
+                            noDetails={attached.type === "thumbs_rating_without_details"} onFeedbackSent={notifyFeedbackSent}
                             copyText={noCopyToClipboard ? "" : String(message.stack?.find((part) => ["message", "message_chunk", "text"].includes(part.type))?.payload?.content ?? "")} />
                     {:else}
                         <StructuredFeedback {connection} source={attached.source} target={attached.target}
@@ -992,6 +1021,7 @@
     {/if}
 </section>
 {/if}
+{/if}
 {#if !fullScreen && !fitToParent}
     <button class="open-widget" class:opened type="button" aria-label={widgetText(language, opened ? "close" : "open")}
         aria-expanded={opened} onclick={() => (opened = !opened)}>
@@ -1020,6 +1050,10 @@
     .candidate-host { position: fixed; right: 0; bottom: 0; z-index: 1000; font: 14px/1.5 "ChatFAQ Open Sans", "Open Sans", sans-serif; }
     /* Embedded chat stays below the host page's sticky header; popup keeps z-index: 1000. */
     .candidate-host.fit-to-parent { position: relative; right: auto; bottom: auto; z-index: auto; height: 100%; }
+    /* Only opted-in narrow landscape layouts replace the chat; other orientations stay interactive. */
+    .landscape-notice { position: absolute; right: 16px; bottom: 100px; display: grid; align-content: center; box-sizing: border-box; width: min(400px, calc(100dvw - 32px)); min-height: 180px; padding: 24px; border-radius: 10px; background: var(--chatfaq-color-chat-background-light, #dfdaea); color: var(--chatfaq-color-chatMessageBot-text-light, #020c1c); text-align: center; }
+    .landscape-notice p { margin: 8px 0 0; }
+    .candidate-host.fit-to-parent .landscape-notice { position: relative; right: auto; bottom: auto; width: 100%; height: 100%; }
     /* Vue uses a fixed history rail and a separate header/chat/composer column. */
     .candidate { position: absolute; right: 16px; bottom: 100px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 88px minmax(0, 1fr) 88px; width: 400px; height: 580px; overflow: hidden; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--chatfaq-color-menu-border, #4d4160); background: transparent; color: var(--chatfaq-color-chatMessageBot-text-light, #020c1c); }
     .candidate.history-open { grid-template-columns: 260px minmax(0, 1fr); }
