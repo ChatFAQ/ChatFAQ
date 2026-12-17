@@ -31,6 +31,17 @@ const jsonArrays = new Set(["notRenderableStackTypes"]);
 
 export type WidgetOptions = Record<string, unknown>;
 
+/** Decode legacy JSONField strings before merging backend and embed settings. */
+function jsonOption(key: string, raw: unknown): Record<string, unknown> | unknown[] {
+    const value = typeof raw === "string" ? JSON.parse(raw) : raw;
+    if (jsonArrays.has(key)) {
+        if (!Array.isArray(value)) throw new Error(`${key} must be an array`);
+    } else if (!value || Array.isArray(value) || typeof value !== "object") {
+        throw new Error(`${key} must be an object`);
+    }
+    return value as Record<string, unknown> | unknown[];
+}
+
 /** Normalize backend and embed settings using the original widget's
  * precedence, so false-like host flags do not erase server defaults and JSON
  * objects preserve backend keys absent from the host.
@@ -41,7 +52,9 @@ export function resolveWidgetOptions(
 ): WidgetOptions {
     const options: WidgetOptions = {};
     for (const [key, value] of Object.entries(backend)) {
-        options[key.replace(/_([a-z])/g, (_, letter: string) => letter.toUpperCase())] = value;
+        const name = key.replace(/_([a-z])/g, (_, letter: string) => letter.toUpperCase());
+        options[name] = typeof value === "string" && (jsonObjects.has(name) || jsonArrays.has(name))
+            ? jsonOption(name, value) : value;
     }
     for (const [key, raw] of Object.entries(attributes)) {
         if (raw === undefined) continue;
@@ -49,12 +62,7 @@ export function resolveWidgetOptions(
             const value = raw === true || raw === "" || raw === "true";
             options[key] = value || options[key] || false;
         } else if (jsonObjects.has(key) || jsonArrays.has(key)) {
-            const value = typeof raw === "string" ? JSON.parse(raw) : raw;
-            if (jsonArrays.has(key)) {
-                if (!Array.isArray(value)) throw new Error(`${key} must be an array`);
-            } else if (!value || Array.isArray(value) || typeof value !== "object") {
-                throw new Error(`${key} must be an object`);
-            }
+            const value = jsonOption(key, raw);
             options[key] = jsonObjects.has(key) && typeof options[key] === "object"
                 && options[key] !== null && !Array.isArray(options[key])
                 ? { ...value, ...options[key] as object }
