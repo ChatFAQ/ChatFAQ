@@ -58,6 +58,27 @@ test("embed options preserve Vue's truthy scalar and server-priority JSON merge"
     });
 });
 
+test("legacy backend JSON strings render configured plot messages", () => {
+    const plot = { src: "https://example.test/chatfaq-chart", fullWidth: true };
+    const backend = {
+        custom_i_framed_msgs: JSON.stringify({ plot_message: plot }),
+        initial_conversation_metadata: '{"origin":"dev2"}',
+        not_renderable_stack_types: '["gtm_tag"]',
+    };
+    assert.deepEqual(resolveWidgetOptions(backend, {}), {
+        customIFramedMsgs: { plot_message: plot },
+        initialConversationMetadata: { origin: "dev2" },
+        notRenderableStackTypes: ["gtm_tag"],
+    });
+    assert.deepEqual(resolveWidgetOptions(backend, {
+        customIFramedMsgs: '{"plot_message":{"src":"https://embed.test"},"extra":{"src":"https://embed.test/extra"}}',
+    }).customIFramedMsgs, { plot_message: plot, extra: { src: "https://embed.test/extra" } });
+    assert.deepEqual(resolveWidgetOptions({ custom_i_framed_msgs: { plot_message: plot } }, {})
+        .customIFramedMsgs, { plot_message: plot });
+    assert.deepEqual(resolveWidgetOptions({ not_renderable_stack_types: null }, {})
+        .notRenderableStackTypes, null);
+});
+
 test("direct embeds and JSON options work without a backend widget", () => {
     assert.deepEqual(resolveWidgetOptions({}, {
         initialConversationMetadata: '{"origin":"site"}',
@@ -73,6 +94,10 @@ test("direct embeds and JSON options work without a backend widget", () => {
 test("invalid JSON option shapes fail explicitly", () => {
     assert.throws(() => resolveWidgetOptions({}, { notRenderableStackTypes: "{}" }), /must be an array/);
     assert.throws(() => resolveWidgetOptions({}, { customIFramedMsgs: "[]" }), /must be an object/);
+    assert.throws(() => resolveWidgetOptions({ custom_i_framed_msgs: "[]" }, {}), /must be an object/);
+    assert.throws(() => resolveWidgetOptions({ initial_conversation_metadata: '"{}"' }, {}), /must be an object/);
+    assert.throws(() => resolveWidgetOptions({ not_renderable_stack_types: "{}" }, {}), /must be an array/);
+    assert.throws(() => resolveWidgetOptions({ custom_i_framed_msgs: "not JSON" }, {}), SyntaxError);
 });
 
 test("state override JSON is decoded before adding it to the broker URL", () => {
