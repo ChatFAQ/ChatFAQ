@@ -700,8 +700,10 @@
                 </svg>
             {/if}
         </button>{/if}
-        <strong>{title}</strong>
-        {#if subtitle}<span>{subtitle}</span>{/if}
+        <div class="header-text">
+            <strong>{title}</strong>
+            {#if subtitle}<span>{subtitle}</span>{/if}
+        </div>
         {#if enableConversationFeedback}
             {#key currentId}
                 <ConversationFeedback {connection} conversationId={currentId} {language} {previewMode} />
@@ -1069,14 +1071,15 @@
     /* A display:contents wrapper has no painted box; pass consumer background/backdrop to the visible chat cell. */
     .conversation-pane { display: contents; background-color: var(--chatfaq-color-chat-background-light, #dfdaea); }
     header, .messages, .chat-prompt-wrapper { grid-column: -2 / -1; min-width: 0; }
-    header { grid-row: 1; display: flex; align-items: center; gap: 16px; height: 88px; padding: 0 24px; border: 1px solid var(--chatfaq-color-menu-border, #4d4160); background: var(--chatfaq-color-menu-background, #34205c); color: var(--chatfaq-color-menu-text, white); }
+    header { grid-row: 1; display: flex; align-items: center; gap: 16px; height: 88px; padding: 0 24px; border: 1px solid var(--chatfaq-color-menu-border, #4d4160); background: var(--chatfaq-color-menu-background, linear-gradient(135deg, #463075 0%, #220d44 100%)); color: var(--chatfaq-color-menu-text, white); }
+    header .header-text { display: flex; align-items: center; gap: 16px; }
     header strong { position: relative; top: -2px; font-size: 16px; font-weight: 600; line-height: 22px; }
     header .history-toggle { flex: 0 0 40px; display: grid; place-items: center; width: 40px; height: 26px; padding: 0; border: 1px solid var(--chatfaq-color-menu-border, #4d4160); border-radius: 32px; color: inherit; background: transparent; line-height: 19px; text-align: center; cursor: pointer; }
     header .history-toggle:hover { background: var(--chatfaq-color-menuItem-background-hover, #ffffff22); }
     header .mobile-arrow { display: none; }
     header > button:not(.history-toggle) { display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; margin-left: auto; padding: 0; background: transparent; color: inherit; border: 1px solid var(--chatfaq-color-menu-border, #665387); border-radius: 20px; cursor: pointer; }
     header .close-widget { display: none !important; }
-    nav { grid-column: 1; grid-row: 1 / 4; z-index: 2; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; border: solid var(--chatfaq-color-menu-border, #4d4160); border-width: 1px 0 1px 1px; background: var(--chatfaq-color-menu-background, #34205c); color: var(--chatfaq-color-menu-text, white); letter-spacing: .5px; }
+    nav { grid-column: 1; grid-row: 1 / 4; z-index: 2; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; border: solid var(--chatfaq-color-menu-border, #4d4160); border-width: 1px 0 1px 1px; background: var(--chatfaq-color-menu-background, linear-gradient(135deg, #463075 0%, #220d44 100%)); color: var(--chatfaq-color-menu-text, white); letter-spacing: .5px; }
     nav button { color: inherit; background: transparent; border: 0; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
     nav .new-conversation { display: flex; align-items: center; gap: 8px; height: 39px; flex: 0 0 39px; margin: 16px 8px 12px; padding: 0 8px; border-radius: 4px; background: var(--chatfaq-color-menuItem-background, #ffffff1a); font: 14px/19px "ChatFAQ Open Sans", "Open Sans", sans-serif; }
     nav .new-conversation svg { flex: 0 0 16px; }
@@ -1146,8 +1149,7 @@
     .message-entry.human.uploaded-entry :global(.attachment-file) { width: 225px; max-width: 100%; gap: 14px; }
     .chat-prompt-wrapper { position: relative; grid-row: 3; display: flex; align-items: center; gap: 8px; margin-inline: 1px; padding: 24px; background-color: var(--chatfaq-color-chat-background-light, #dfdaea); }
     .candidate.full-screen .chat-prompt-wrapper { transform: translateY(-1px); }
-    /* Center the first line within the 60px field without hiding a second typed line. */
-    .chat-prompt { flex: 1; min-width: 0; box-sizing: border-box; height: 60px; max-height: 190px; padding: 19px 16px 0; border: 1px solid var(--chatfaq-color-chatInput-border-light, #9c99a4); border-radius: 4px; box-shadow: 0 4px 4px var(--chatfaq-box-shadows-color, #00000018); color: inherit; background: transparent; resize: none; font: 600 14px/19px "ChatFAQ Open Sans", "Open Sans", sans-serif; }
+    .chat-prompt { flex: 1; min-width: 0; box-sizing: border-box; height: 40px; max-height: 190px; padding: 9px 16px; border: 1px solid var(--chatfaq-color-chatInput-border-light, #9c99a4); border-radius: 4px; box-shadow: 0 4px 4px var(--chatfaq-box-shadows-color, #00000018); color: inherit; background: transparent; resize: none; font: 600 14px/19px "ChatFAQ Open Sans", "Open Sans", sans-serif; }
     .chat-prompt:focus { outline: 0; }
     .chat-prompt:focus-visible { border-bottom: 2px solid var(--chatfaq-color-chatMessageHuman-background-light, #139b16); }
     .chat-prompt::placeholder { font-style: italic; color: var(--chatfaq-color-chatPlaceholder-text-light, rgba(2, 12, 28, .6)); }
@@ -1215,7 +1217,7 @@
         .candidate.history-open header .history-toggle { position: absolute; top: 31px; left: 281px; z-index: 3; height: 40px; background: #463075; border: 0; }
         .candidate.history-open header .desktop-arrow { display: none; }
         .candidate.history-open header .mobile-arrow { display: block; }
-        .candidate.history-open header strong, .candidate.history-open header > span { visibility: hidden; }
+        .candidate.history-open header .header-text { visibility: hidden; }
         header .size-toggle { display: none !important; }
         header .close-widget { display: grid !important; }
     }
