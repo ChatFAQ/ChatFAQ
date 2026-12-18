@@ -4,6 +4,7 @@ import test from "node:test";
 import ts from "typescript";
 
 const source = readFileSync(new URL("../src/lib/widget/history.ts", import.meta.url), "utf8");
+const candidate = readFileSync(new URL("../src/lib/widget/Candidate.svelte", import.meta.url), "utf8");
 const output = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
 }).outputText;
@@ -62,6 +63,15 @@ test("reopening history blocks a second send until the bot finishes", () => {
     assert.equal(waitingForReply([human, chunk]), true);
     assert.equal(waitingForReply([human, done]), false);
     assert.equal(waitingForReply([human, { ...message("bot", "unknown"), last: undefined }]), true);
+});
+
+test("the three-dot reply bubble follows pending turns, not initial loading or failures", () => {
+    assert.match(candidate, /\{#if awaitingReply && connected && !busy && !restoringHistory && !conversationClosed && !error\}/);
+    assert.match(candidate, /<div class="reply-indicator" role="status">[\s\S]*?widgetText\(language, "waitingforreply"\)[\s\S]*?<span class="reply-dots" aria-hidden="true">/);
+    assert.match(candidate, /@keyframes reply-dots/);
+    assert.match(candidate, /--chatfaq-color-loader-light/);
+    assert.match(candidate, /--chatfaq-color-loader-dark/);
+    assert.match(candidate, /@media \(prefers-reduced-motion: reduce\) \{ \.reply-dots \{ animation: none; \} \}/);
 });
 
 test("reopened legacy feedback keeps its database source and answer target", () => {
