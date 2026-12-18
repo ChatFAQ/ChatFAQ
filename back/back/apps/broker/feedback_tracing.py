@@ -1,41 +1,81 @@
-"""Export opt-in conversation feedback without making observability a write dependency."""
+"""Export message and conversation feedback without blocking persistence."""
 
 import logging
-import os
+from contextlib import nullcontext
+
+from back.common.observability import _client, conversation_span
 
 logger = logging.getLogger(__name__)
-_initialized = False
+
+
+def _feedback_fields(data):
+    """Bound and select only the widget's known feedback fields."""
+    if not isinstance(data, dict):
+        return {}
+    selected = {}
+    if type(data.get("thumb_value")) is bool or data.get("thumb_value") in (
+        "positive",
+        "negative",
+    ):
+        selected["thumb_value"] = data["thumb_value"]
+    for field in ("star_rating", "star_rating_max"):
+        if type(data.get(field)) is int:
+            selected[field] = data[field]
+    comment = data.get("feedback_comment")
+    if isinstance(comment, str):
+        selected["feedback_comment"] = comment[:2000]
+    reasons = data.get("feedback_comment_selection")
+    if isinstance(reasons, list):
+        selected["feedback_comment_selection"] = [
+            reason[:100] for reason in reasons[:10] if isinstance(reason, str)
+        ]
+    return selected
+
+
+def send_feedback_to_laminar(feedback):
+    """Export saved message feedback only for a single public session."""
+    try:
+        client = _client()
+        if client is None:
+            return
+        messages = [
+            message
+            for message in (feedback.message_source, feedback.message_target)
+            if message
+        ]
+        sessions = {
+            message.conversation.platform_conversation_id for message in messages
+        }
+        if len(sessions) != 1:
+            return
+        span = conversation_span(
+            "chatfaq.user_feedback",
+            next(iter(sessions)),
+            input=_feedback_fields(feedback.feedback_data),
+        )
+        if isinstance(span, nullcontext):
+            return
+        with span:
+            client.set_span_attributes({"feedback.id": str(feedback.pk)})
+    except Exception:  # noqa: BLE001 - feedback persistence must survive telemetry
+        logger.warning("Unable to export feedback to Laminar")
 
 
 def send_conversation_feedback_to_laminar(feedback):
-    """Keep feedback stored even when Laminar is unavailable or not configured."""
-    global _initialized
-    key = os.getenv("LMNR_PROJECT_API_KEY")
-    if not key:
-        return
+    """Export saved conversation feedback independently of message votes."""
     try:
-        from lmnr import Laminar
-
-        if not _initialized:
-            options = {"project_api_key": key, "instruments": set()}
-            if os.getenv("LMNR_BASE_URL"):
-                options["base_url"] = os.environ["LMNR_BASE_URL"]
-            for name, argument in (
-                ("LMNR_HTTP_PORT", "http_port"),
-                ("LMNR_GRPC_PORT", "grpc_port"),
-            ):
-                if os.getenv(name):
-                    options[argument] = int(os.environ[name])
-            Laminar.initialize(**options)
-            _initialized = True
-        # Match Cawl's feedback span and attach it to the conversation trace session.
-        with Laminar.start_as_current_span(
-            name="internal_tester_feedback",
-            session_id=str(feedback.conversation.platform_conversation_id),
+        client = _client()
+        if client is None:
+            return
+        span = conversation_span(
+            "internal_tester_feedback",
+            feedback.conversation.platform_conversation_id,
             input=feedback.comment or None,
-            tags=feedback.tags or None,
-        ):
-            Laminar.set_span_attributes(
+        )
+        if isinstance(span, nullcontext):
+            return
+        with span:
+            client.set_span_attributes(
                 {
                     "lmnr.span.type": "feedback",
                     "feedback.source": "diagnostic_grid_v1",

@@ -196,6 +196,7 @@ class BotConsumer(CustomAsyncConsumer, metaclass=BrokerMetaClass):
 
         return {
             "conversation_id": self.conversation.pk,
+            "platform_conversation_id": conv.platform_conversation_id,
             "initial_conversation_metadata": self.conversation.initial_conversation_metadata,
             "user_id": self.user_id,
             "conv_mml": conv_mml,

@@ -20,6 +20,10 @@ urllib3 = "^2.8.0"
 httpx = "^0.28.1"
 pydantic = "^2.14.4"
 sentry-sdk = "^2.76.0"
+lmnr = {version = "^0.9.4", optional = true}
+
+[tool.poetry.extras]
+laminar = ["lmnr"]
 
 [tool.poetry.group.dev.dependencies]
 black = "^26.10.1"

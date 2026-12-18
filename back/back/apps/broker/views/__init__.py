@@ -20,8 +20,11 @@ from rest_framework.viewsets import GenericViewSet
 from back.config.storage_backends import select_private_storage
 
 from ...language_model.stats import calculate_general_stats, calculate_response_stats
+from ..feedback_tracing import (
+    send_conversation_feedback_to_laminar,
+    send_feedback_to_laminar,
+)
 from ..models import ConsumerRoundRobinQueue
-from ..feedback_tracing import send_conversation_feedback_to_laminar
 from ..models.message import AdminReview, AgentType, Conversation, Message, UserFeedback
 from ..serializers import (
     AdminReviewSerializer,
@@ -201,6 +204,16 @@ class UserFeedbackAPIViewSet(viewsets.ModelViewSet):
     permission_classes = [AllowAny]
     filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
     filterset_fields = ["id", "message_source", "message_target"]
+
+    def perform_create(self, serializer):
+        """Only export feedback once its insert has committed."""
+        feedback = serializer.save()
+        transaction.on_commit(lambda: send_feedback_to_laminar(feedback))
+
+    def perform_update(self, serializer):
+        """Export revisions only once the update has committed."""
+        feedback = serializer.save()
+        transaction.on_commit(lambda: send_feedback_to_laminar(feedback))
 
     def check_object_permissions(self, request, obj):
         if obj.message_source.conversation.authentication_required:
