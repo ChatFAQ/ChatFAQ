@@ -403,6 +403,7 @@
         if (!draft.trim() || !transport || !connected || restoringHistory || awaitingReply || conversationClosed) return;
         try {
             const message = transport.sendText(draft.trim());
+            error = "";
             receive(message);
             awaitingReply = true;
             draft = "";
@@ -439,6 +440,7 @@
         const files = Array.from(input.files ?? []);
         try {
             if (files.length && transport && connected && !restoringHistory && !awaitingReply && !conversationClosed) {
+                error = "";
                 receive(await transport.sendFiles(files, request));
                 awaitingReply = true;
             }
@@ -464,6 +466,7 @@
             const detail = (event as CustomEvent<WidgetMessage["stack"]>).detail;
             if (!Array.isArray(detail) || !transport || !connected || restoringHistory || awaitingReply || conversationClosed) return;
             try {
+                error = "";
                 receive(transport.sendStack(detail));
                 awaitingReply = true;
             } catch (reason) { error = String(reason); }
@@ -979,6 +982,12 @@
             {/if}
           {/if}
         {/each}
+        {#if awaitingReply && connected && !busy && !restoringHistory && !conversationClosed && !error}
+            <div class="reply-indicator" role="status">
+                <span class="sr-only">{widgetText(language, "waitingforreply")}</span>
+                <span class="reply-dots" aria-hidden="true"></span>
+            </div>
+        {/if}
     </div>
     {#if error}<p class="error" role="alert">{error}</p>{/if}
     <form class="chat-prompt-wrapper" onsubmit={(event) => { event.preventDefault(); send(); }}>
@@ -1117,6 +1126,13 @@
     .history-footer:not(:has(> button[aria-pressed])) .brand { margin-top: 0; }
     .messages { grid-row: 2; overflow-y: auto; padding: 30px 24px 24px 25px; background-color: inherit; backdrop-filter: inherit; }
     .message-entry { margin-bottom: 16px; }
+    /* Restore Vue's three-dot bot bubble without tying it to the initial widget load. */
+    .reply-indicator { display: flex; align-items: center; box-sizing: border-box; width: 80px; min-height: 39px; margin: 8px 86px 20px 24px; padding: 15px; border-radius: 6px 6px 6px 0; background: var(--chatfaq-color-chatMessageBot-background-light, #cac2da); }
+    .candidate.dark .reply-indicator { background: var(--chatfaq-color-chatMessageBot-background-dark, #4d4160); }
+    .reply-dots { width: 50px; height: 9px; background: radial-gradient(circle closest-side, var(--chatfaq-color-loader-light, #463075) 90%, transparent) 0% 50%, radial-gradient(circle closest-side, var(--chatfaq-color-loader-light, #463075) 90%, transparent) 50% 50%, radial-gradient(circle closest-side, var(--chatfaq-color-loader-light, #463075) 90%, transparent) 100% 50%; background-size: calc(100% / 3) 100%; background-repeat: no-repeat; animation: reply-dots 1s infinite linear; }
+    .candidate.dark .reply-dots { background-image: radial-gradient(circle closest-side, var(--chatfaq-color-loader-dark, white) 90%, transparent), radial-gradient(circle closest-side, var(--chatfaq-color-loader-dark, white) 90%, transparent), radial-gradient(circle closest-side, var(--chatfaq-color-loader-dark, white) 90%, transparent); }
+    @keyframes reply-dots { 33% { background-size: calc(100% / 3) 0%, calc(100% / 3) 100%, calc(100% / 3) 100%; } 50% { background-size: calc(100% / 3) 100%, calc(100% / 3) 0%, calc(100% / 3) 100%; } 66% { background-size: calc(100% / 3) 100%, calc(100% / 3) 100%, calc(100% / 3) 0%; } }
+    @media (prefers-reduced-motion: reduce) { .reply-dots { animation: none; } }
     /* Match Vue's iframe card and allow per-message layout flags to override it. */
     .message-entry.embedded-frame { box-sizing: border-box; padding: 9px 15px; border-radius: 6px; background: var(--chatfaq-color-chatMessageBot-background-light, #cac2da); }
     .candidate.dark .message-entry.embedded-frame { background: var(--chatfaq-color-chatMessageBot-background-dark, #4d4160); }
